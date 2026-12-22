@@ -1,11 +1,19 @@
 # Getting Flixit onto the App Store and Google Play
 
-Written 11 Oct 2026, revised 15 Nov. Launch date is **24 December 2026**,
-Christmas Eve. Work top to bottom — later steps are blocked by earlier
+Written 11 Oct 2026, revised 22 Dec. Launch date is **31 December 2026**,
+and likely to move again. Work top to bottom — later steps are blocked by earlier
 ones. **S/M** = Shaarav or Maahit can do it. **Parent** = legally cannot be
 done by a 16-year-old.
 
 ---
+
+## Where this actually stands (22 Dec)
+
+Nothing is submitted. The Apple Developer account is not open, the two edge
+functions are not deployed, and there is no demo account or screenshot set. The
+site says 31 December because a date has to say something, not because that
+date is safe: Apple review alone is 24-48 hours **after** an account exists and
+a build is uploaded. Treat 31 Dec as a placeholder until the account is open.
 
 ## Read this before anything else
 
@@ -24,7 +32,7 @@ same as with Awin. Nothing below starts until that is done.
 **Android needs a long run-up.** A personal Play account created after
 13 Nov 2023 cannot publish to production until a closed test has run with
 **12 testers opted in for 14 continuous days**. The 14 days only begin once the
-closed-test build has cleared Google's review. With a 24 Dec target there is
+closed-test build has cleared Google's review. With a 31 Dec target there is
 room for this, but only if the Play account and the closed test are started by
 **early December** — the 14-day clock plus review does not compress.
 
@@ -34,8 +42,9 @@ takes days to weeks to issue. Decide this in the next day or two — it is the
 difference between Android on launch day and Android in January.
 
 **iOS has no equivalent rule.** App Review is usually 24–48 hours, so iOS can
-comfortably make 24 Dec. The plan is iOS on Christmas Eve, with Android
-following as soon as its testing period clears.
+comfortably make 31 Dec **only once the Apple account exists** — see the
+warning below. The plan is iOS first, with Android following as soon as its
+testing period clears.
 
 ---
 
@@ -129,9 +138,9 @@ It needs the parent's Apple ID at that point.
 
 | | |
 |---|---|
-| iOS submitted | mid-December, to leave room for a rejection and a resubmit before 24 Dec |
+| iOS submitted | nothing is submitted as of 22 Dec; 31 Dec needs the Apple account open now |
 | Android closed test live | a few days after the Play account exists |
-| Android production | on or shortly after 24 Dec, if the closed test starts by early December |
+| Android production | mid-to-late January: the 12-tester clock has not started |
 
 The thing most likely to cost you the iOS date is the Apple account, because
 it is the one step with a queue you do not control. Open it first.
