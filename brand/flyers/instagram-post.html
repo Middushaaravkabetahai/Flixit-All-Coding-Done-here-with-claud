@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Flixit — Instagram post</title>
+<!-- 1080 x 1350 (4:5). The tallest ratio the feed allows, so it takes the
+     most screen as someone scrolls past. No founder contact details on this
+     one: it is a public post. -->
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="base.css" />
+<style>
+  body { width: 1080px; height: 1350px; overflow: hidden; position: relative; }
+
+  .pad { padding: 72px 76px; height: 100%; display: flex; flex-direction: column; }
+
+  header { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand .name { font-size: 40px; }
+  .tag { font-size: 17px; color: var(--muted); }
+
+  h1 { font-size: 104px; margin-top: 70px; max-width: 12ch; }
+  h1 em { font-style: normal; color: var(--indigo); }
+
+  .sub {
+    font-size: 27px; line-height: 1.5; color: var(--muted);
+    max-width: 22ch; margin-top: 34px;
+  }
+
+  .feats { margin-top: 44px; display: flex; flex-direction: column; gap: 17px; }
+  .feat { display: flex; align-items: baseline; gap: 16px; font-size: 19px; }
+  .feat .n { font-size: 14px; color: var(--muted); width: 26px; }
+  .feat .t { font-weight: 600; font-size: 22px; }
+
+  /* The phone bleeds off the bottom-right corner so the composition reads as
+     a crop of something larger rather than a centred product shot. */
+  .phone {
+    position: absolute; right: -72px; bottom: -176px;
+    width: 470px; border-radius: 46px; overflow: hidden;
+    box-shadow: 0 38px 80px rgba(0,0,0,.26);
+    border: 9px solid #1a1a1a; background: #1a1a1a;
+    transform: rotate(-4deg);
+  }
+  .phone img { width: 100%; display: block; }
+
+  footer {
+    margin-top: auto; display: flex; align-items: flex-end;
+    justify-content: space-between;
+  }
+  .tagline {
+    margin-top: 54px; font-size: 42px; line-height: 1.22; color: var(--ink);
+  }
+  .url { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 34px; color: var(--indigo); }
+  .foot-note { font-size: 15px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="pad">
+
+  <header>
+    <div class="brand">
+      <svg class="mark" width="46" height="46" viewBox="28 14 78 92" fill="none"
+           stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M58 44 V34 A10 10 0 1 0 38 34" />
+        <path d="M58 44 C56 62 50 80 46 96" />
+        <path d="M58 44 C70 42 84 40 96 36" />
+        <path d="M52 70 C61 69 71 67 80 64" />
+      </svg>
+      <span class="wordmark name">Flixit</span>
+    </div>
+    <span class="mono tag">Coming soon · iOS</span>
+  </header>
+
+  <h1>A closet full of clothes. Still <em>nothing to wear.</em></h1>
+
+  <p class="sub">Flixit fixes that. Photograph your closet once and get an
+     outfit every morning from what you already own.</p>
+
+  <div class="feats">
+    <div class="feat"><span class="mono n">01</span><span class="t">Scan your whole closet in one photo</span></div>
+    <div class="feat"><span class="mono n">02</span><span class="t">A finished outfit every morning</span></div>
+    <div class="feat"><span class="mono n">03</span><span class="t">Check the price before you buy</span></div>
+  </div>
+
+  <div class="tagline wordmark">Your closet. Your style.<br />Your next move.</div>
+
+  <footer>
+    <div>
+      <div class="url">flixit.info</div>
+      <div class="foot-note">A closet app, not a shopping app.</div>
+    </div>
+  </footer>
+
+</div>
+
+<div class="phone"><img src="shot-today.png" alt="" /></div>
+</body>
+</html>

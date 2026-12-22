@@ -1,0 +1,51 @@
+/* Shared brand styling for the three flyers.
+ *
+ * fonts.css next to this file carries the real typefaces base64-inlined.
+ * That is not optional here: headless Chrome in this sandbox silently ignores
+ * a Google Fonts <link> and falls back to DejaVu, which is how several brand
+ * exports went out in the wrong typefaces before anyone noticed. Inlined
+ * faces render correctly everywhere, a real browser included. */
+
+:root {
+  --cream:  #f3ede3;
+  --ink:    #18181b;
+  --muted:  #8a8278;
+  --line:   #ddd5c8;
+  --indigo: #3346e0;   /* the single saturated element; use it once per flyer */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Work Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The brand name is always the display serif, never the grotesque. */
+.wordmark {
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 600;
+  letter-spacing: 0;          /* high-contrast serif wants near-zero tracking */
+}
+
+.mono {
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+h1, h2, .display {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.rule { height: 1px; background: var(--line); border: 0; }
+
+/* The Flowing F. currentColor so it flips ink/cream with its surroundings —
+ * but anything that wraps it in a coloured element must set a colour
+ * explicitly, or it inherits that instead. */
+.mark { display: block; }

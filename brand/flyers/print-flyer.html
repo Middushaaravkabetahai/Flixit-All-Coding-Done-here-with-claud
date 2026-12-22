@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Flixit — print flyer</title>
+<!-- US Letter, 8.5 x 11in at 150dpi = 1275 x 1650, rendered at 2x for a
+     300dpi print file. This is the hand-out version, so it carries a contact
+     address; the two Instagram pieces deliberately do not. -->
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="base.css" />
+<style>
+  body { width: 1275px; height: 1650px; overflow: hidden; position: relative; }
+  .sheet { padding: 86px 88px 72px; height: 100%; display: flex; flex-direction: column; }
+
+  header { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand .name { font-size: 42px; }
+  .kicker { font-size: 16px; color: var(--muted); }
+
+  h1 { font-size: 96px; margin-top: 58px; max-width: 13ch; }
+  h1 em { font-style: normal; color: var(--indigo); }
+
+  .lede {
+    font-size: 24px; line-height: 1.55; color: var(--muted);
+    max-width: 44ch; margin-top: 28px;
+  }
+
+  .cols { display: flex; gap: 46px; margin-top: 52px; align-items: flex-start; }
+
+  .steps { flex: 1.15; display: flex; flex-direction: column; gap: 30px; }
+  .step { display: flex; gap: 20px; align-items: flex-start; }
+  .step .n { font-size: 14px; color: var(--muted); padding-top: 7px; width: 28px; }
+  .step h3 { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 25px; letter-spacing: -0.01em; }
+  .step p { font-size: 17.5px; line-height: 1.5; color: var(--muted); margin-top: 5px; max-width: 34ch; }
+
+  .shots { flex: 1; display: flex; gap: 16px; }
+  .shot {
+    flex: 1; border-radius: 22px; overflow: hidden;
+    border: 6px solid #1a1a1a; background: #1a1a1a;
+    box-shadow: 0 18px 40px rgba(0,0,0,.18);
+  }
+  .shot img { width: 100%; display: block; }
+  .shot.back { margin-top: 42px; }
+
+  .stat {
+    margin-top: 54px; padding: 34px 38px; border: 1px solid var(--line);
+    border-radius: 16px; display: flex; align-items: center; gap: 30px;
+  }
+  .stat .big { font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 68px; color: var(--indigo); line-height: 1; }
+  .stat p { font-size: 20px; line-height: 1.45; max-width: 40ch; }
+
+  footer { margin-top: auto; padding-top: 34px; border-top: 1px solid var(--line);
+           display: flex; align-items: flex-end; justify-content: space-between; }
+  .tagline { font-size: 34px; line-height: 1.25; }
+  .contact { text-align: right; }
+  .url { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 32px; color: var(--indigo); }
+  .mailto { font-size: 17px; color: var(--muted); margin-top: 5px; }
+  .built { font-size: 14px; color: var(--muted); margin-top: 11px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <div class="brand">
+      <svg class="mark" width="48" height="48" viewBox="28 14 78 92" fill="none"
+           stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M58 44 V34 A10 10 0 1 0 38 34" />
+        <path d="M58 44 C56 62 50 80 46 96" />
+        <path d="M58 44 C70 42 84 40 96 36" />
+        <path d="M52 70 C61 69 71 67 80 64" />
+      </svg>
+      <span class="wordmark name">Flixit</span>
+    </div>
+    <span class="mono kicker">Coming soon · iPhone</span>
+  </header>
+
+  <h1>A closet full of clothes. Still <em>nothing to wear.</em></h1>
+
+  <p class="lede">Most fashion apps exist to sell you more clothes. Flixit is the
+     opposite — it gets more out of the ones you already bought.</p>
+
+  <div class="cols">
+    <div class="steps">
+      <div class="step">
+        <span class="mono n">01</span>
+        <div>
+          <h3>Scan your closet</h3>
+          <p>Photograph a rail of clothes and Flixit picks out each item, so you
+             are not adding them one at a time.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="mono n">02</span>
+        <div>
+          <h3>Get dressed in ten seconds</h3>
+          <p>A finished outfit every morning, built from your own wardrobe.
+             Not feeling it? Switch it up.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="mono n">03</span>
+        <div>
+          <h3>Check before you buy</h3>
+          <p>Scan something in a shop and compare it against the price online
+             before you pay full price.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="shots">
+      <div class="shot"><img src="shot-today.png" alt="" /></div>
+      <div class="shot back"><img src="shot-closet.png" alt="" /></div>
+    </div>
+  </div>
+
+  <div class="stat">
+    <span class="big">20%</span>
+    <p>of what the average person owns is all they actually wear. The rest sits
+       there because getting dressed is a three-minute decision made half asleep.</p>
+  </div>
+
+  <footer>
+    <div class="tagline wordmark">Your closet. Your style.<br />Your next move.</div>
+    <div class="contact">
+      <div class="url">flixit.info</div>
+      <div class="mailto">flixitteam@gmail.com</div>
+      <div class="built">Built by two students in Fremont, California.</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
