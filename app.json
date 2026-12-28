@@ -12,8 +12,11 @@
       "expo-router"
     ],
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "info.flixit.app"
+      "supportsTablet": false,
+      "bundleIdentifier": "info.flixit.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
