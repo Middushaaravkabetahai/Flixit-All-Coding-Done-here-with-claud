@@ -5,7 +5,6 @@ outfit built from clothes you already own, and check prices before you buy
 anything new.
 
 **What the app actually does: [`FEATURES.md`](FEATURES.md).**
-**Deploying the edge functions: [`DEPLOY.md`](DEPLOY.md).**
 
 **To see what it looks like without running it, open
 [`preview/flixit-screens.png`](preview/flixit-screens.png)** — every screen on
@@ -19,7 +18,9 @@ one sheet, captured from the running app.
    ```
 2. Create a Supabase project at [supabase.com](https://supabase.com), then
    run `supabase/schema.sql` in its SQL editor (profiles, wardrobe items,
-   swipes tables, RLS policies, and the `wardrobe-photos` storage bucket).
+   swipes tables, RLS policies, and the `wardrobe-photos` storage bucket). Under
+   Authentication > URL Configuration, add `flixit://reset-password` to the
+   redirect URLs, or password reset emails open the wrong place.
 3. Copy `.env.example` to `.env` and fill in your Supabase project URL and
    anon key (Project Settings > API). Until this is done the app shows a
    setup screen instead of signing in.
@@ -39,8 +40,10 @@ one sheet, captured from the running app.
 
 ## What v1 ships
 
-Four tabs, each backed by real data:
+Five tabs, each backed by real data:
 
+- **Today**: the first screen. Outfits from your own clothes as album covers you
+  flick through; pick one and it opens in the Planner.
 - **Closet** — photograph a clothing item, tag it (category/color/brand), see
   your wardrobe as a grid. "Scan Closet" adds several items from one photo via
   Claude vision.
@@ -60,5 +63,3 @@ swipes) both work end to end, but the catalog behind them is placeholder data.
 They are switched off by `SHOW_DEAL_FEEDS = false` in `src/config/features.ts`
 until a real affiliate feed exists. Flip that one constant to bring them back.
 
-`store-listing.md` has the App Store and Play Store copy.
-`LAUNCH.md` is the ordered checklist for getting it onto both stores.

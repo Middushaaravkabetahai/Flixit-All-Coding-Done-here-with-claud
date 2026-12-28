@@ -13,9 +13,12 @@ import { OUTFIT_SLOTS, type Outfit } from '../lib/outfitPlanner';
 export function OutfitCover({
   outfit,
   imageUrls,
+  frame,
 }: {
   outfit: Outfit;
   imageUrls: Record<string, string>;
+  /** This week's colour, showing between the panels. */
+  frame: string;
 }) {
   const hero = outfit.Top ?? outfit.Bottom;
   const rest = OUTFIT_SLOTS.map((slot) => outfit[slot]).filter(
@@ -23,7 +26,7 @@ export function OutfitCover({
   );
 
   return (
-    <View style={styles.cover}>
+    <View style={[styles.cover, { backgroundColor: frame }]}>
       <View style={styles.mosaic}>
         <View style={styles.heroPane}>
           <Panel uri={hero ? imageUrls[hero.id] : undefined} />
@@ -79,7 +82,7 @@ export function CoverTracklist({ outfit }: { outfit: Outfit }) {
   );
 }
 
-const GAP = 3;
+const GAP = 4;
 
 const styles = StyleSheet.create({
   cover: {
@@ -106,10 +109,10 @@ const styles = StyleSheet.create({
   trackRow: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
   trackNum: {
     fontSize: 11,
-    color: '#a39a8d',
+    color: '#756e64',
     fontVariant: ['tabular-nums'],
     width: 18,
   },
   trackSlot: { fontSize: 14, fontWeight: '600', color: '#18181b', width: 86 },
-  trackMeta: { fontSize: 13, color: '#8a8278', flex: 1 },
+  trackMeta: { fontSize: 13, color: '#6b6459', flex: 1 },
 });

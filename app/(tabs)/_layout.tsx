@@ -1,4 +1,5 @@
 import { Tabs } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   FlixnderIcon,
   FypIcon,
@@ -9,6 +10,7 @@ import {
   WardrobeIcon,
 } from '../../src/components/icons';
 import { SHOW_DEAL_FEEDS } from '../../src/config/features';
+import { weeklyColor } from '../../src/lib/weeklyColor';
 
 // Ink for the active tab, muted warm grey for the rest — the brand neutrals,
 // not the system defaults.
@@ -16,10 +18,17 @@ const ACTIVE = '#18181b';
 const INACTIVE = '#9a938a';
 
 export default function TabsLayout() {
+  // No header, and Android draws edge to edge, so each screen has to be pushed
+  // clear of the status bar here.
+  const { top, bottom } = useSafeAreaInsets();
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
+        sceneStyle: { paddingTop: top },
+        // The default 49 clips the labels under our 26px icons.
+        tabBarStyle: { height: 58 + bottom, paddingTop: 4 },
         tabBarActiveTintColor: ACTIVE,
         tabBarInactiveTintColor: INACTIVE,
         tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
@@ -38,6 +47,7 @@ export default function TabsLayout() {
         options={{
           title: 'Today',
           tabBarIcon: ({ color }) => <TodayIcon color={color} />,
+          sceneStyle: { paddingTop: top, backgroundColor: weeklyColor().page },
         }}
       />
       <Tabs.Screen

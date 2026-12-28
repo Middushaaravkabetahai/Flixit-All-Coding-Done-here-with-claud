@@ -9,7 +9,15 @@
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Flixit uses the photos you choose to add clothes to your closet and identify items you scan.",
+          "cameraPermission": "Flixit uses the camera to photograph clothes so it can identify them and add them to your closet.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "ios": {
       "supportsTablet": false,
@@ -26,7 +34,10 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "info.flixit.app"
+      "package": "info.flixit.app",
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"

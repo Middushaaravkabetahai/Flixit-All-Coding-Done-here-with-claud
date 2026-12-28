@@ -27,11 +27,11 @@ const web = readFileSync('website/index.html', 'utf8');
 
 // [component name, brand filename, the label above the card on the website]
 const MARKS = {
-  fyp: ['FypIcon', 'fyp.svg', '05 / STYLE FYP'],
-  flixnder: ['FlixnderIcon', 'flixnder.svg', '04 / FLIXNDER'],
+  fyp: ['FypIcon', 'fyp.svg', '06 / STYLE FYP'],
+  flixnder: ['FlixnderIcon', 'flixnder.svg', '05 / FLIXNDER'],
   wardrobe: ['WardrobeIcon', 'wardrobe-scan.svg', '01 / WARDROBE SCAN'],
-  planner: ['PlannerIcon', 'planner.svg', '02 / OUTFIT PLANNER'],
-  price: ['PriceMatchIcon', 'price-match.svg', '03 / PRICE MATCH'],
+  planner: ['PlannerIcon', 'planner.svg', '03 / OUTFIT PLANNER'],
+  price: ['PriceMatchIcon', 'price-match.svg', '04 / PRICE MATCH'],
 };
 
 let failed = 0;

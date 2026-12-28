@@ -1,5 +1,6 @@
+import { useLinkingURL } from 'expo-linking';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -8,15 +9,15 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { recoveryTokensFrom } from '../../src/lib/recoveryLink';
 import { supabase } from '../../src/lib/supabase';
 
 /**
  * Where the recovery link lands.
  *
- * Supabase's client picks the recovery token out of the deep link and puts the
- * user in a temporary session, so updateUser() here is authenticated without
- * them typing the old password — which they do not remember, that being the
- * whole point.
+ * The link carries tokens in its fragment. Supabase only reads those itself in a
+ * browser, so on a phone we have to hand them over: that opens a temporary
+ * session, which is what lets updateUser() work without the old password.
  */
 export default function ResetPassword() {
   const router = useRouter();
@@ -24,6 +25,22 @@ export default function ResetPassword() {
   const [confirm, setConfirm] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  const url = useLinkingURL();
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!url) return;
+    const link = recoveryTokensFrom(url);
+    if ('error' in link) {
+      setError(link.error);
+      return;
+    }
+    supabase.auth.setSession(link).then(({ error: sessionError }) => {
+      if (sessionError) setError('That reset link has expired. Ask for a new one.');
+      else setReady(true);
+    });
+  }, [url]);
 
   const tooShort = password.length > 0 && password.length < 8;
   const mismatch = confirm.length > 0 && password !== confirm;
@@ -37,7 +54,7 @@ export default function ResetPassword() {
       setError(updateError.message);
       return;
     }
-    router.replace('/(tabs)/wardrobe');
+    router.replace('/');
   };
 
   return (
@@ -69,7 +86,7 @@ export default function ResetPassword() {
       <Pressable
         style={styles.button}
         onPress={handleUpdate}
-        disabled={loading || password.length < 8 || password !== confirm}
+        disabled={loading || !ready || password.length < 8 || password !== confirm}
       >
         {loading ? (
           <ActivityIndicator color="#fff" />

@@ -45,7 +45,7 @@ export default function ScanPriceMatch() {
     try {
       const detected = await identifySingleItem(uri);
       if (!detected) {
-        setError("Couldn't confidently identify that item — try a clearer, closer photo.");
+        setError("Couldn't confidently identify that item. Try a clearer, closer photo.");
       }
       setItem(detected);
     } catch (e) {
@@ -153,7 +153,7 @@ export default function ScanPriceMatch() {
               <Text style={styles.comingSoonTitle}>Coming soon</Text>
               <Text style={styles.comingSoonBody}>
                 In-store price matching needs live inventory from the stores themselves. We're
-                working on those partnerships — until then, Flixit won't guess at local prices.
+                working on those partnerships. Until then, Flixit won't guess at local prices.
               </Text>
             </View>
           )}

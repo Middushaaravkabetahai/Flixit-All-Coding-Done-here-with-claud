@@ -12,6 +12,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '../src/contexts/AuthContext';
 import { type DetectedItem, identifyClosetItems } from '../src/lib/scan';
 import { uploadWardrobeItem } from '../src/lib/wardrobe';
@@ -23,6 +24,7 @@ type ReviewItem = DetectedItem & { include: boolean };
 export default function ScanCloset() {
   const router = useRouter();
   const { session } = useAuth();
+  const { top } = useSafeAreaInsets();
   const [photoUri, setPhotoUri] = useState<string | null>(null);
   const [scanning, setScanning] = useState(false);
   const [items, setItems] = useState<ReviewItem[]>([]);
@@ -52,7 +54,7 @@ export default function ScanCloset() {
     try {
       const detected = await identifyClosetItems(uri);
       if (detected.length === 0) {
-        setError("Couldn't confidently identify any items in that photo — try a clearer shot.");
+        setError("Couldn't confidently identify any items in that photo. Try a clearer shot.");
       }
       setItems(detected.map((item) => ({ ...item, include: true })));
     } catch (e) {
@@ -97,20 +99,20 @@ export default function ScanCloset() {
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: top + 12 }]}>
         <Pressable onPress={() => router.back()}>
           <Text style={styles.back}>Cancel</Text>
         </Pressable>
         <Text style={styles.title}>Scan Closet</Text>
-        <View style={{ width: 50 }} />
+        <View style={{ width: 60 }} />
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
         {!photoUri && (
           <>
             <Text style={styles.helper}>
-              Take one photo of your closet or a rack of clothes — Claude will pick out each item
-              so you can bulk-add them instead of one at a time.
+              Take one photo of your closet or a rack of clothes and Flixit picks out each item, so
+              you can add them all at once.
             </Text>
             <Pressable style={styles.photoButton} onPress={() => takePhoto('camera')}>
               <Text style={styles.photoButtonText}>Take Photo</Text>
@@ -135,8 +137,7 @@ export default function ScanCloset() {
         {!scanning && items.length > 0 && (
           <>
             <Text style={styles.sectionLabel}>
-              Found {items.length} item{items.length === 1 ? '' : 's'} — review and edit before
-              saving
+              Found {items.length} item{items.length === 1 ? '' : 's'}. Check them before saving
             </Text>
             {items.map((item, index) => (
               <View key={index} style={styles.itemCard}>
@@ -205,10 +206,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
-    paddingTop: 56,
     paddingBottom: 12,
   },
-  back: { color: '#666', fontSize: 16, width: 50 },
+  back: { color: '#666', fontSize: 16, width: 60 },
   title: { fontSize: 18, fontWeight: '700' },
   content: { padding: 16, gap: 12 },
   helper: { color: '#666', textAlign: 'center', marginBottom: 8 },
@@ -268,6 +268,7 @@ const styles = StyleSheet.create({
     padding: 10,
     fontSize: 14,
     backgroundColor: '#fff',
+    minWidth: 0,
   },
   saveButton: {
     backgroundColor: '#111',
