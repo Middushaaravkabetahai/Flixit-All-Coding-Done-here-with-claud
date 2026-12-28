@@ -1,60 +1,51 @@
-# Store listing copy
+# App Store listing
 
-Everything the App Store and Play Store forms ask for, written and within the
-character limits. Paste straight in.
+Every field App Store Connect asks for, in the order the form asks for it.
+Paste straight in. The Play Store copy is at the bottom — iOS ships first.
 
-Character counts are the hard caps the forms enforce. Where a field is counted
-below, it has been checked.
+Character counts below were **counted by script, not estimated**. App Store
+Connect's own validation is still the authority: if it disagrees, it wins.
 
 ---
 
-## App name
-
-**App Store** (30 characters max):
+## 1. App name — 30 max
 
 ```
 Flixit: Your Closet, Sorted
 ```
-27 characters.
+`27 characters`
 
-**Play Store** (30 characters max): same.
+> Deliberately not "Flixit" alone. Apple indexes the name heavily for search
+> and nobody searches a brand they have never heard of. The words after the
+> colon are what someone types when they have the problem.
 
-> Deliberately not "Flixit" alone. Both stores index the app name heavily for
-> search, and nobody searches for a brand they have never heard of. The words
-> after the colon are what someone types when they have the problem.
-
----
-
-## Subtitle (App Store only, 30 characters max)
-
-```
-Daily outfits from your own
-```
-27 characters.
-
-Runner-up if the above reads oddly truncated on a narrow phone:
+## 2. Subtitle — 30 max
 
 ```
 Outfits from clothes you own
 ```
-28 characters.
+`28 characters`
 
----
-
-## Short description (Play Store only, 80 characters max)
+Alternative, if you want "daily" in there — it is exactly on the cap, so check
+it renders before committing:
 
 ```
-Photograph your closet. Get a daily outfit from clothes you already own.
+Daily outfits from your closet
 ```
-72 characters.
+`30 characters`
 
----
+## 3. Promotional text — 170 max
 
-## Full description
+```
+Scan your closet once. Every morning Flixit builds you a finished outfit from clothes you already own, and checks the price online before you buy anything new.
+```
+`159 characters`
 
-Works for both stores. Play allows 4000 characters, App Store 4000.
-This is roughly 1100, which is deliberate: almost nobody taps "more".
-The first three lines are what actually gets read.
+> **This is the only field you can change without shipping a new build.** Use
+> it for anything time-sensitive — a launch note, a press mention. It does not
+> affect search ranking, so do not stuff keywords into it.
+
+## 4. Description — 4000 max
 
 ```
 You have a closet full of clothes and still feel like you have nothing to wear.
@@ -63,6 +54,10 @@ Flixit fixes that. Photograph your wardrobe once, and every morning it hands you
 a finished outfit built from clothes you already own.
 
 HOW IT WORKS
+
+Open to today's outfits
+Flixit opens on a row of outfits laid out like album covers. Flick sideways
+through them, see every piece in each one, and pick the one you want to wear.
 
 Scan your closet
 Photograph your closet or a rack of clothes and Flixit picks out the individual
@@ -82,58 +77,78 @@ WHY IT IS DIFFERENT
 Most fashion apps exist to sell you more clothes. Flixit is the opposite. It is
 about getting more out of the ones you already bought.
 
+The average person wears about a fifth of what they own. The rest sits there
+because getting dressed is a three-minute decision made half asleep, and it is
+easier to reach for the same thing again.
+
 Your wardrobe photos are private. They are stored against your account only,
-never shown to other users, and never sold.
+never shown to other users, and never sold. There are no ads.
 
 Built by two students in Fremont, California.
 
 Privacy policy: https://flixit.info/privacy/
 Questions: flixitteam@gmail.com
 ```
+`1586 characters`
 
----
+> Short on purpose. Almost nobody taps "more" — the first three lines are what
+> actually gets read, so the hook sits there and the detail comes after.
 
-## Keywords (App Store only, 100 characters max, comma separated, no spaces)
+## 5. Keywords — 100 max, comma separated, no spaces
 
 ```
-closet,wardrobe,outfit,outfits,style,clothes,organizer,planner,capsule,ootd,fashion,what to wear
+wardrobe,outfit,style,organizer,planner,capsule,ootd,fashion,what to wear,stylist,dressed
 ```
-96 characters.
+`89 characters`
 
 > Rules that shape this list:
-> - Do **not** repeat words already in the app name or subtitle. Apple indexes
->   those separately, so repeating wastes characters.
+> - **Never repeat a word from the name or subtitle.** Apple indexes those
+>   separately, so "closet", "outfits" and "clothes" would be wasted here.
 > - No spaces after commas. A space costs a character and buys nothing.
-> - Singular and plural are indexed separately, hence both "outfit" and
->   "outfits".
-> - Do **not** put competitor or brand names here. Apple rejects for it.
+> - It may be a 100-**byte** limit rather than 100 characters. All-ASCII here,
+>   so it makes no difference — but it would if you ever localise.
+> - No competitor or brand names. Apple rejects for it.
 
----
+## 6. URLs
 
-## Category
+| Field | Value |
+|---|---|
+| Support URL | `https://flixit.info` |
+| Marketing URL | `https://flixit.info` |
+| Privacy Policy URL | `https://flixit.info/privacy/` |
+
+> Support URL is **required**. It must resolve and look like somewhere a person
+> could get help; flixit.info has the team address on it, which is enough.
+
+## 7. Category
 
 - **Primary:** Lifestyle
-- **Secondary (App Store allows one):** Shopping
+- **Secondary:** Shopping
 
-> Not "Utilities" even though it behaves like one. Lifestyle is where people
-> browse for this, and the comparison set is friendlier.
+> Not Utilities, even though it behaves like one. Lifestyle is where people
+> browse for this and the comparison set is friendlier.
 
----
+## 8. Copyright
 
-## Age rating
+```
+2026 Shaarav Jain and Maahit Anand
+```
 
-**4+ / Everyone.** The app has no user-generated content shown to others, no
-chat, no ads, no purchases, and no location.
+> No © symbol — App Store Connect adds it.
 
-> If the FYP and Flixnder are ever turned on, the rating questionnaire must be
-> retaken: affiliate links pointing at third-party shops change the answers.
+## 9. Age rating
 
----
+**4+.** The questionnaire answers are all "None" / "No": no violence, no mature
+themes, no gambling, no contests, no user-generated content shown to others, no
+ads, no unrestricted web access.
 
-## Data safety / privacy nutrition labels
+> If the FYP and Flixnder are ever switched on, **retake the questionnaire**.
+> Affiliate links pointing at third-party shops change the answers.
 
-Both stores ask what you collect. These must match
-`legal/privacy-policy.md` and the live page exactly. A mismatch is a rejection.
+## 10. App Privacy
+
+Must match `legal/privacy-policy.md` and the live page **exactly**. A mismatch
+is a rejection.
 
 | Data | Collected | Linked to identity | Used for tracking | Why |
 |---|---|---|---|---|
@@ -144,61 +159,95 @@ Both stores ask what you collect. These must match
 | Location | **No** | — | — | Not requested at all |
 | Contacts | **No** | — | — | — |
 | Payment info | **No** | — | — | — |
-| Device ID / advertising ID | **No** | — | — | No ads, no analytics yet |
+| Device ID / advertising ID | **No** | — | — | No ads, no analytics |
 
-> Say **no third-party analytics** only while that stays true. The moment any
-> analytics, crash reporting or affiliate click tracking is added, both these
-> forms and the privacy policy have to be updated in the same change.
+> Answer **no third-party analytics** only while that stays true. The moment
+> analytics, crash reporting or affiliate click tracking is added, these answers
+> and the privacy policy change in the same commit.
 
----
-
-## Review notes (the field reviewers actually read)
+## 11. App Review Information
 
 ```
 Flixit requires an account because the whole app is a personal wardrobe: there
 is nothing to show without one.
 
 Demo account for review:
-  email: <create one and paste it here before submitting>
-  password: <paste here>
+  email: <FILL THIS IN>
+  password: <FILL THIS IN>
 
-This account already has clothing items saved, so the Closet and Planner tabs
-have content on first open.
+This account already has clothing items saved, so the Today, Closet and Planner
+tabs all have content on first open.
 
 The Scan tab sends a photo to our own server function, which calls Anthropic's
-Claude API to identify the clothing in it. No image is stored by that service.
+Claude API to identify the clothing in it. That service does not store the
+image.
 
-This version does not contain any shopping feed or affiliate links. Those
-screens exist in the codebase but are disabled.
+This version contains no shopping feed and no affiliate links. Those screens
+exist in the codebase but are switched off.
+
+Account deletion is in the Profile tab, behind a type-DELETE-to-confirm step.
+It removes the account, the wardrobe rows and the stored photos.
 ```
 
-> **The demo account is not optional.** An account-gated app with no working
-> login is one of the most common rejection reasons, because the reviewer
-> simply cannot get in. Create a real account, add four or five items to it,
-> and paste the credentials in before submitting.
+> **The demo account is not optional.** An account-gated app a reviewer cannot
+> sign into is one of the most common rejections there is. Create a real one,
+> put 10–15 items in it, and check you can sign in from a fresh device before
+> you submit.
+
+## 12. Screenshots
+
+**6.9" iPhone is the primary size now** — 1320 × 2868 portrait. Apple scales a
+6.9" set down for smaller devices, so one set usually covers you. A 6.5" set
+(1284 × 2778) is only needed if you supply no 6.9" set. Specs move; the
+uploader tells you exactly what is missing, so trust it over this table.
+
+**You no longer need iPad screenshots.** `supportsTablet` is now `false`, which
+also takes the iPad layout out of review scope.
+
+Take these four, in this order. The first is the only one most people see.
+
+1. **Today** — the album-cover row, filled with real clothes. The product in one picture.
+2. **Planner** — a complete outfit.
+3. **Closet** — a filled grid, 8–12 real items.
+4. **Scan** — mid-result, with an item identified.
+
+> Shoot on a real phone with real clothes. The ones in `website/screenshots/`
+> and `brand/flyers/` are colour swatches, not garments, and cannot be used here.
+
+## 13. Build settings already handled
+
+- **Export compliance:** `ITSAppUsesNonExemptEncryption` is `false` in
+  `app.json`. The app only makes HTTPS calls, which is the standard exemption.
+  Without this you are asked the encryption question on **every** upload.
+- **Sign in with Apple:** **not required.** Guideline 4.8 only triggers if you
+  offer a third-party or social login. Flixit is email and password only.
+- **Account deletion:** required by guideline 5.1.1(v), and already built.
 
 ---
 
-## Screenshots
+## Before you hit submit
 
-Required: iPhone 6.7" and 6.5". Play Store wants at least two phone shots.
-
-Take these four, in this order. The first one is the only one most people see.
-
-1. **Planner** showing a complete outfit. This is the product in one picture.
-2. **Closet** with 8-12 real items, filled grid.
-3. **Scan** mid-result, with an item identified.
-4. **Closet scan review**, showing several items found from one photo.
-
-> Shoot on a real phone with real clothes. The current ones in
-> `website/screenshots/` are grey placeholder boxes and cannot be used.
+- [ ] Demo account created, filled with items, credentials pasted into §11
+- [ ] Four screenshots at 1320 × 2868
+- [ ] Both edge functions deployed and `ANTHROPIC_API_KEY` set — **otherwise
+      the reviewer taps Scan and gets an error**
+- [ ] Signed in once on a real device to confirm the demo account works
 
 ---
 
-## Still to fill in before submitting
+## Play Store (second, after iOS)
 
-- [ ] Demo account email and password in the review notes
-- [ ] Four screenshots at the required sizes
-- [ ] Support URL (https://flixit.info works)
-- [ ] Marketing URL (https://flixit.info)
-- [ ] Copyright line: `2026 Shaarav Jain and Maahit Anand`
+Everything above carries over except:
+
+**Short description** — 80 max, Play only:
+```
+Photograph your closet. Get a daily outfit from clothes you already own.
+```
+`72 characters`
+
+**Full description:** same as §4.
+
+**Data safety form:** same table as §10, different wording on the form.
+
+> Play needs at least two phone screenshots. It also needs the
+> 12-testers-for-14-days closed test before production — see `LAUNCH.md`.
