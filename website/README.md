@@ -39,9 +39,9 @@ Things that will need updating over time:
 - **The logo gradient** is defined once in the `<defs>` block near the top of
   the body. Change the three `<stop>` colours there to swap variants —
   see `brand/README.md` for the alternatives.
-- **The screenshots** in `screenshots/` were captured in a sandbox, so the
-  clothing images inside them are empty grey tiles. Replace them with real
-  captures from a phone (same filenames) and the site picks them up.
+- **The screenshots** in `screenshots/` use a sample closet with drawn clothes.
+  Replace them with captures from a phone (same filenames) and the site picks
+  them up.
 
 ## Setting this up again from scratch
 

@@ -6,6 +6,7 @@ import {
   dailySeed,
   distinctOutfitCount,
   hasEnoughForOutfit,
+  outfitFromIds,
   outfitItems,
   reRollableSlots,
   sameOutfit,
@@ -165,4 +166,12 @@ test('an empty closet yields an empty deck rather than throwing', () => {
   assert.equal(distinctOutfitCount([]), 1);
   assert.doesNotThrow(() => buildOutfitDeck([], 8, 1));
   assert.deepEqual(outfitItems(buildOutfit([], { seed: 1 })), []);
+});
+
+test('the cover picked on Today is the outfit the Planner rebuilds', () => {
+  for (const cover of buildOutfitDeck(CLOSET, 8, 42)) {
+    const ids = outfitItems(cover).map((item) => item.id);
+    assert.ok(sameOutfit(cover, outfitFromIds(CLOSET, ids)));
+  }
+  assert.deepEqual(outfitFromIds(CLOSET, ['deleted']), {});
 });

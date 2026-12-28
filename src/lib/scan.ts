@@ -1,7 +1,10 @@
 // Phase 4 (Smart Scanning) client. Talks to the identify-clothing-items
 // Supabase Edge Function, which does the actual Claude vision call — the
 // vision API key lives server-side only (see supabase/functions/.../index.ts).
-import * as FileSystem from 'expo-file-system';
+// From /legacy on purpose: the main entry still exports readAsStringAsync, and it
+// still typechecks, but since SDK 54 it throws as soon as it is called.
+import * as FileSystem from 'expo-file-system/legacy';
+import { imageTypeFor } from './imageType';
 import { supabase } from './supabase';
 
 export type DetectedItem = {
@@ -21,7 +24,7 @@ async function toBase64(localImageUri: string): Promise<string> {
 export async function identifyClosetItems(localImageUri: string): Promise<DetectedItem[]> {
   const image = await toBase64(localImageUri);
   const { data, error } = await supabase.functions.invoke('identify-clothing-items', {
-    body: { image, mode: 'closet' },
+    body: { image, mediaType: imageTypeFor(localImageUri).mimeType, mode: 'closet' },
   });
   if (error) throw new Error(error.message ?? 'Scan failed.');
   if (data?.error) throw new Error(data.error);
@@ -33,7 +36,7 @@ export async function identifyClosetItems(localImageUri: string): Promise<Detect
 export async function identifySingleItem(localImageUri: string): Promise<DetectedItem | null> {
   const image = await toBase64(localImageUri);
   const { data, error } = await supabase.functions.invoke('identify-clothing-items', {
-    body: { image, mode: 'item' },
+    body: { image, mediaType: imageTypeFor(localImageUri).mimeType, mode: 'item' },
   });
   if (error) throw new Error(error.message ?? 'Scan failed.');
   if (data?.error) throw new Error(data.error);

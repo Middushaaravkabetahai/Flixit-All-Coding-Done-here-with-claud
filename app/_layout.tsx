@@ -71,6 +71,9 @@ function RootNavigation() {
     if (loading) return;
 
     const inAuthGroup = segments[0] === '(auth)';
+    // A reset link signs the user in before they have chosen a new password, so
+    // leave them there rather than bouncing them into the app.
+    if (inAuthGroup && (segments as string[]).includes('reset-password')) return;
 
     if (!session && !inAuthGroup) {
       router.replace('/(auth)/sign-in');

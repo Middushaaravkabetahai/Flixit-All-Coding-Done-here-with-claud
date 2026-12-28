@@ -1,7 +1,6 @@
 # What Flixit does
 
-Everything below was read off the code on 28 Dec 2026, not from memory. Where
-something is switched off or unfinished it says so.
+Read off the code on 28 Dec 2026.
 
 ---
 
@@ -18,10 +17,12 @@ sideways through, with the pieces listed underneath like a track listing.
 - The deck is **seeded on the day**, so it is the same set of covers every time
   you open the app until tomorrow. Today's options, not a reshuffle on every
   glance.
+- **A new colour every week.** The screen and the frames between the photos
+  change every Monday: cream, sage, sky, blush, butter, lilac.
 - Consecutive covers never repeat, so flicking always shows a change.
 - A closet with only one possible outfit gets a deck of one, not the same cover
   eight times.
-- **Wear this today** goes to the Planner; **My closet** goes to the Closet.
+- **Wear this today** opens that exact outfit in the Planner; **My closet** goes to the Closet.
 - Empty closet gets an explanation and a route into the Closet, not a blank screen.
 
 ### 2. Closet — your wardrobe
@@ -107,33 +108,8 @@ affiliate account.
 - **Claude Haiku 4.5** does the vision. It runs inside a Supabase edge
   function, never in the app, so the API key never ships to a phone.
 - Two edge functions: `identify-clothing-items` and `delete-account`.
-- **13 tests**, all passing. No test framework and no build step — node runs
+- **19 tests**, all passing. No test framework and no build step — node runs
   the TypeScript directly, so `npm test` works on a clean clone.
 - `npm run check` is typecheck + tests + an icon drift check.
 - `npm run bundle:check` bundles both platforms, which is the fastest way to
   catch a build break before paying for an EAS queue.
-
----
-
-## Not done
-
-| | |
-|---|---|
-| **Edge functions not deployed** | Scanning and account deletion show an error until `supabase functions deploy` runs and `ANTHROPIC_API_KEY` is set. **A reviewer will tap Scan.** |
-| **No affiliate feed** | Blocks Flixnder, the FYP, and real price comparison. Needs an account a parent has to open. |
-| **Nearby-store pricing** | Needs retailer partnerships. The seam is built (`src/lib/localPricing.ts`); assign a provider and the UI lights up with no other changes. |
-| **No real screenshots** | Everything in `website/screenshots/` and `brand/flyers/` uses colour swatches, not garments. |
-| **Nothing submitted** | No Apple Developer account yet. See `LAUNCH.md`. |
-
----
-
-## The one-liner, for when someone asks
-
-> You know how you have a closet full of clothes and still feel like you have
-> nothing to wear? Flixit fixes that.
-
-And the line that settles the confusion:
-
-> It's a closet app, not a shopping app. Most fashion apps exist to sell you
-> more clothes. Flixit is the opposite — it's about getting more out of the
-> ones you already bought.

@@ -1,6 +1,6 @@
 # Flixit — Privacy Policy
 
-**Last updated: 11 September 2026**
+**Last updated: 28 December 2026**
 
 Flixit is built by Shaarav Jain and Maahit Anand. This policy explains what the
 app collects, why, and what you can do about it.
@@ -59,22 +59,20 @@ after tapping through from Flixit, the retailer may pay us a small percentage
 at no extra cost to you. That means a retailer may be told a purchase came from
 Flixit.
 
-**This is not active yet.** Prices shown in the app are currently sample data,
-clearly labelled as such. When real affiliate links go live, this section will
-be updated to name the specific partners.
+**This is not active yet.** This version of the app has no affiliate links and shows no prices of its own. When affiliate links go live, this section will be updated to name the specific partners.
 
 ## Your rights and choices
 
 - **See your data.** Everything the app holds about you is visible in the app:
   your profile, your wardrobe, your items.
-- **Delete individual items.** Remove any wardrobe item from the Wardrobe tab.
+- **Delete individual items.** Remove any wardrobe item from the Closet tab.
   Deleting an item deletes its photo too, unless another item still uses that
   same photo (items added by one closet scan share a source image).
 - **Delete your account.** Profile tab → **Delete account**. You'll be asked to
   type DELETE to confirm, then everything goes: your profile, every wardrobe
   item, the photos behind them, and your swipe history. It's immediate and it
-  can't be undone. If you'd rather not do it in the app, email us and we'll do
-  it for you.
+  can't be undone. If you'd rather not do it in the app, request it at
+  https://flixit.info/delete-account/ and we'll do it for you.
 
 ## Children
 

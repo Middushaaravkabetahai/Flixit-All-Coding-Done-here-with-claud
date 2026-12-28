@@ -1,9 +1,10 @@
 import { useCallback, useRef, useState } from 'react';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import {
   ActivityIndicator,
   Image,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -13,6 +14,8 @@ import {
   buildOutfit,
   dailySeed,
   hasEnoughForOutfit,
+  outfitFromIds,
+  outfitItems,
   OUTFIT_SLOTS,
   reRollableSlots,
   type Outfit,
@@ -25,6 +28,9 @@ import {
 
 export default function Planner() {
   const { session } = useAuth();
+  // Set when a cover was picked on Today. `day` expires the pick at midnight;
+  // `tap` makes picking the same cover again count as a new choice.
+  const { ids, day, tap } = useLocalSearchParams<{ ids?: string; day?: string; tap?: string }>();
   const [items, setItems] = useState<WardrobeItem[]>([]);
   const [outfit, setOutfit] = useState<Outfit>({});
   const [imageUrls, setImageUrls] = useState<Record<string, string>>({});
@@ -55,14 +61,18 @@ export default function Planner() {
 
       // Seeded on the user and today's local date, so the same outfit comes
       // back on every open until tomorrow.
-      const signature = `${dailySeed(session.user.id)}:${data
+      const seed = dailySeed(session.user.id);
+      const picked = ids && day === String(seed) ? ids : '';
+      const signature = `${seed}:${picked}:${picked && tap}:${data
         .map((item) => item.id)
         .sort()
         .join(',')}`;
       if (builtFrom.current === signature) return;
       builtFrom.current = signature;
 
-      const nextOutfit = buildOutfit(data, { seed: dailySeed(session.user.id) });
+      const chosen = outfitFromIds(data, picked.split(','));
+      const nextOutfit =
+        outfitItems(chosen).length > 0 ? chosen : buildOutfit(data, { seed });
       setOutfit(nextOutfit);
       await loadImages(nextOutfit);
     } catch (e) {
@@ -70,7 +80,7 @@ export default function Planner() {
     } finally {
       setLoading(false);
     }
-  }, [session]);
+  }, [session, ids, day, tap]);
 
   useFocusEffect(
     useCallback(() => {
@@ -95,14 +105,14 @@ export default function Planner() {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView contentContainerStyle={styles.content}>
       <Text style={styles.title}>Today's Fit</Text>
 
       {error && <Text style={styles.error}>{error}</Text>}
 
       {!hasEnoughForOutfit(items) ? (
         <Text style={styles.empty}>
-          Add at least a top and a bottom in the Wardrobe tab, and your daily
+          Add at least a top and a bottom in the Closet tab, and your daily
           outfit planner shows up here.
         </Text>
       ) : (
@@ -149,12 +159,13 @@ export default function Planner() {
           )}
         </>
       )}
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 16 },
+  content: { padding: 16 },
   title: { fontSize: 24, fontWeight: '700', marginBottom: 12 },
   empty: { textAlign: 'center', color: '#666', marginTop: 48, paddingHorizontal: 24 },
   error: { color: '#d33', textAlign: 'center', marginBottom: 12 },

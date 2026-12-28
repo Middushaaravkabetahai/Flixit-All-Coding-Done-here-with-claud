@@ -158,6 +158,16 @@ export function buildOutfitDeck(
   return deck;
 }
 
+/** Rebuilds a chosen outfit from its item ids, skipping any since deleted. */
+export function outfitFromIds(items: WardrobeItem[], ids: string[]): Outfit {
+  const outfit: Outfit = {};
+  for (const slot of OUTFIT_SLOTS) {
+    const match = items.find((item) => item.category === slot && ids.includes(item.id));
+    if (match) outfit[slot] = match;
+  }
+  return outfit;
+}
+
 /** The items in an outfit, in slot order, for laying a cover out. */
 export function outfitItems(outfit: Outfit): WardrobeItem[] {
   return OUTFIT_SLOTS.map((slot) => outfit[slot]).filter(

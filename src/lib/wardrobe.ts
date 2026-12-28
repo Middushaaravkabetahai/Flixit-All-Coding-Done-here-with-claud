@@ -1,4 +1,7 @@
-import * as FileSystem from 'expo-file-system';
+// From /legacy on purpose: the main entry still exports readAsStringAsync, and it
+// still typechecks, but since SDK 54 it throws as soon as it is called.
+import * as FileSystem from 'expo-file-system/legacy';
+import { imageTypeFor } from './imageType';
 import { supabase } from './supabase';
 
 export type WardrobeItem = {
@@ -25,8 +28,8 @@ export async function uploadWardrobeItem({
   color,
   brand,
 }: NewWardrobeItem): Promise<WardrobeItem> {
-  const fileExt = localImageUri.split('.').pop() ?? 'jpg';
-  const fileName = `${Date.now()}.${fileExt}`;
+  const { extension, mimeType } = imageTypeFor(localImageUri);
+  const fileName = `${Date.now()}.${extension}`;
   const storagePath = `${userId}/${fileName}`;
 
   const base64 = await FileSystem.readAsStringAsync(localImageUri, {
@@ -37,7 +40,7 @@ export async function uploadWardrobeItem({
   const { error: uploadError } = await supabase.storage
     .from('wardrobe-photos')
     .upload(storagePath, arrayBuffer, {
-      contentType: `image/${fileExt}`,
+      contentType: mimeType,
     });
   if (uploadError) throw uploadError;
 
