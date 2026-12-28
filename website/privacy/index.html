@@ -7,11 +7,11 @@
 <meta name="description" content="What the Flixit app collects, why, and what you can do about it." />
 <meta name="theme-color" content="#18181b" />
 <link rel="canonical" href="https://flixit.info/privacy/" />
-<link rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=Bodoni+Moda:wght@600&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400&display=swap" />
+
 <style>
+  @font-face{font-family:"Darker Grotesque";font-weight:900;font-display:swap;src:url(/fonts/darker-grotesque-latin-900-normal.woff2) format("woff2")}@font-face{font-family:"Work Sans";font-weight:400;font-display:swap;src:url(/fonts/work-sans-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Work Sans";font-weight:600;font-display:swap;src:url(/fonts/work-sans-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Bodoni Moda";font-weight:600;font-display:swap;src:url(/fonts/bodoni-moda-latin-600-normal.woff2) format("woff2")}
   :root {
-    --ink:#18181b; --paper:#f3ede3; --dim:#6b6459; --indigo:#3346e0;
+    --ink:#18181b; --paper:#fff; --dim:#6b6459; --indigo:#3346e0;
     --line:rgba(24,24,27,.14); --on-ink:#f3ede3;
   }
   *{box-sizing:border-box}
@@ -24,24 +24,24 @@
   .word{color:var(--on-ink);font-family:"Bodoni Moda",Georgia,serif;font-weight:600;font-size:19px;
     text-transform:uppercase;letter-spacing:.01em;text-decoration:none;
     display:flex;align-items:center;gap:9px}
-  .back{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;
+  .back{font-size:11px;letter-spacing:.14em;
     text-transform:uppercase;color:rgba(243,237,227,.72);text-decoration:none}
   .back:hover{color:var(--on-ink)}
   .wrap{max-width:760px;margin:0 auto;padding-inline:clamp(20px,5vw,40px)}
-  main{padding-block:clamp(40px,7vw,72px) clamp(56px,9vw,96px)}
-  h1{font-family:"Bodoni Moda",Georgia,serif;font-weight:600;
-    font-size:clamp(34px,6vw,52px);line-height:1.06;margin:0 0 6px;text-wrap:balance}
-  h2{font-family:"Archivo",sans-serif;font-weight:700;font-size:19px;
+  body{border-top:0}nav+main,main{border-top:14px solid #ffcb2e}main{padding-block:clamp(40px,7vw,72px) clamp(56px,9vw,96px)}
+  h1{font-family:"Darker Grotesque","Arial Black",sans-serif;font-weight:900;letter-spacing:-.02em;
+    font-size:clamp(46px,8vw,76px);line-height:.88;margin:0 0 6px;text-wrap:balance}
+  h2{font-family:"Darker Grotesque","Arial Black",sans-serif;font-weight:900;font-size:28px;
     letter-spacing:-.01em;margin:38px 0 10px;text-wrap:balance}
   p,li{margin:0 0 14px;max-width:68ch}
   ul{padding-left:20px;margin:0 0 18px}
   li{margin-bottom:9px}
-  code{font-family:"Space Mono",monospace;font-size:14px;
-    background:#e8e0d1;padding:1px 5px;border-radius:3px}
-  h1 + p strong{font-family:"Space Mono",monospace;font-size:12px;
+  code{font-size:14px;
+    background:#ffe9a8;padding:1px 5px;border-radius:3px}
+  h1 + p strong{font-size:12px;
     letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:400}
   footer{border-top:1px solid var(--line);padding-block:26px 40px;
-    font-family:"Space Mono",monospace;font-size:11.5px;letter-spacing:.12em;
+    font-size:11.5px;letter-spacing:.12em;
     text-transform:uppercase;color:var(--dim);
     display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}
   footer a{color:var(--dim);text-decoration:none}

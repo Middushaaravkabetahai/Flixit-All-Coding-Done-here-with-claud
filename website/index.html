@@ -1,973 +1,283 @@
 <!doctype html>
 <!--
-  LAUNCH DATE: 1 January 2027. It appears in EIGHT places in this file and
-  they must all agree, so search the file for "January 1" and "01.01.2027"
-  (the YEAR moves with the date -- 2026 to 2027 -- so check that too)
-  before changing it, rather than editing the one you happen to spot:
-
-    1-3. the three social meta tags below (description, og:, twitter:)
-    4.   the "Coming to iPhone and Android" paragraph
-    5.   the LAUNCH DATE row in the stats list
-    6.   the "When does Flixit launch?" FAQ answer
-    7.   the mono 01.01.2027 date in the footer stats
-    8.   var LAUNCH at the bottom, which drives the countdown
-
-  The countdown pins itself to 00:00:00 and the label flips to "LAUNCH DAY"
-  once the date passes, so a stale date silently tells visitors the app is
-  already out.
+  LAUNCH DATE: to change it, search this file for all three of
+  "January 1, 2027", ">January 1<" (the giant one) and "2027-01-01" (countdown).
 -->
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Flixit turns the clothes you already own into daily outfits and finds you better prices on everything else. Launching January 1, 2027 on iOS and Android." />
-<meta name="theme-color" content="#18181b" />
-<link rel="canonical" href="https://flixit.info/" />
-<!-- Favicon: the real Hook F mark, not a letter set in Arial Black. -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%2318181b%22%2F%3E%3Csvg%20x%3D%229%22%20y%3D%227%22%20width%3D%2246%22%20height%3D%2250%22%20viewBox%3D%2228%2014%2078%2092%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f3ede3%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M58%2044%20V34%20A10%2010%200%201%200%2038%2034%22%2F%3E%3Cpath%20d%3D%22M58%2044%20C56%2062%2050%2080%2046%2096%22%2F%3E%3Cpath%20d%3D%22M58%2044%20C70%2042%2084%2040%2096%2036%22%2F%3E%3Cpath%20d%3D%22M52%2070%20C61%2069%2071%2067%2080%2064%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E%3C%2Fsvg%3E" />
-
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://flixit.info/" />
-<meta property="og:site_name" content="Flixit" />
-<meta property="og:title" content="Flixit | Your closet. Your style. Your next move." />
-<meta property="og:description" content="Scan your closet, get daily outfits from what you already own, and find the best price on what you buy next. Launching January 1, 2027." />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Flixit | Your closet. Your style. Your next move." />
-<meta name="twitter:description" content="Scan your closet, get daily outfits from what you already own, and find the best price on what you buy next. Launching January 1, 2027." />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flixit | Your closet. Your style. Your next move.</title>
+<meta name="description" content="Flixit turns the clothes you already own into daily outfits, and looks up the price before you buy anything new. Launching January 1, 2027.">
+<meta name="theme-color" content="#ffcb2e">
+<link rel="canonical" href="https://flixit.info/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%2318181b%22%2F%3E%3Csvg%20x%3D%229%22%20y%3D%227%22%20width%3D%2246%22%20height%3D%2250%22%20viewBox%3D%2228%2014%2078%2092%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f3ede3%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M58%2044%20V34%20A10%2010%200%201%200%2038%2034%22%2F%3E%3Cpath%20d%3D%22M58%2044%20C56%2062%2050%2080%2046%2096%22%2F%3E%3Cpath%20d%3D%22M58%2044%20C70%2042%2084%2040%2096%2036%22%2F%3E%3Cpath%20d%3D%22M52%2070%20C61%2069%2071%2067%2080%2064%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E%3C%2Fsvg%3E" />
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flixit.info/">
+<meta property="og:site_name" content="Flixit">
+<meta property="og:title" content="Flixit | Your closet. Your style. Your next move.">
+<meta property="og:description" content="Daily outfits from the clothes you already own. Launching January 1, 2027.">
+<meta property="og:image" content="https://flixit.info/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/darker-grotesque-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root {
-    --ink: #18181b;
-    --ink-soft: #242428;
-    --paper: #f3ede3;
-    --paper-soft: #e8e0d1;
-    --indigo: #3346e0;
-    --indigo-dim: #97a1ef;
-    --brass: #b8863b;
-    --on-ink: #f3ede3;
-    --on-ink-dim: #b3aea3;
-    --on-paper: #18181b;
-    --on-paper-dim: #6b6459;
-    --line-on-ink: rgba(243, 237, 227, 0.16);
-    --line-on-paper: rgba(24, 24, 27, 0.14);
-    --nav-h: 58px;
-  }
-
-  * { box-sizing: border-box; }
-
-  /* A class selector beats the UA stylesheet's [hidden], so make it explicit.
-     The screenshot strip below is marked hidden until the real screens are
-     photographed; drop the attribute to bring it back. */
-  [hidden] { display: none !important; }
-
-  html {
-    -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-  }
-
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--on-paper);
-    font-family: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 16px;
-    line-height: 1.5;
-  }
-
-  h1, h2, h3 {
-    font-family: "Archivo", "Arial Black", sans-serif;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-    margin: 0;
-  }
-
-  .mono { font-family: "Space Mono", "Courier New", monospace; }
-
-  a { color: inherit; }
-
-  :focus-visible {
-    outline: 2px solid var(--indigo);
-    outline-offset: 3px;
-  }
-
-  img, svg { display: block; max-width: 100%; }
-
-  .wrap {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding-inline: clamp(20px, 5vw, 56px);
-  }
-
-  section { scroll-margin-top: var(--nav-h); }
-
-  /* ---------- nav ---------- */
-
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: var(--ink);
-    color: var(--on-ink);
-    border-bottom: 1px solid var(--line-on-ink);
-  }
-
-  .nav .wrap {
-    height: var(--nav-h);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-  }
-
-  .nav .word {
-    font-family: "Bodoni Moda", Georgia, serif;
-    font-weight: 600;
-    text-transform: uppercase;
-    font-size: 19px;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-
-  .nav .word svg { width: 21px; height: 21px; flex: none; }
-
-  .hero-mark { width: clamp(56px, 9vw, 78px); height: auto; margin-bottom: 20px; }
-
-  .nav-links {
-    display: flex;
-    gap: 26px;
-    margin-left: auto;
-    margin-right: 8px;
-  }
-
-  .nav-links a {
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--on-ink-dim);
-    padding-block: 6px;
-    border-bottom: 1px solid transparent;
-    transition: color 0.15s, border-color 0.15s;
-  }
-
-  .nav-links a:hover { color: var(--on-ink); }
-  .nav-links a.active { color: var(--on-ink); border-bottom-color: var(--indigo-dim); }
-
-  .nav-cta {
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    background: var(--indigo);
-    color: #fff;
-    padding: 9px 16px;
-    border-radius: 999px;
-    white-space: nowrap;
-    transition: background 0.15s;
-  }
-
-  .nav-cta:hover { background: #2537c4; }
-
-  /* ---------- hero ---------- */
-
-  .hero {
-    background: var(--ink);
-    color: var(--on-ink);
-    padding-block: clamp(52px, 9vw, 92px) clamp(40px, 6vw, 64px);
-    overflow: hidden;
-  }
-
-  .hero .eyebrow {
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    color: var(--indigo-dim);
-    margin: 0 0 18px;
-    opacity: 0;
-    animation: rise 0.6s ease-out 0.05s forwards;
-  }
-
-  .hero h1 {
-    /* Bodoni is a high-contrast serif: it needs slightly positive tracking
-       where the grotesque wanted negative, or the thin strokes crowd. */
-    font-family: "Bodoni Moda", Georgia, serif;
-    font-weight: 600;
-    font-size: clamp(58px, 13.5vw, 150px);
-    line-height: 0.92;
-    letter-spacing: -0.005em;
-    opacity: 0;
-    animation: rise 0.7s ease-out 0.15s forwards;
-  }
-
-  .hero .tagline {
-    margin: 22px 0 0;
-    font-size: clamp(19px, 2.6vw, 28px);
-    max-width: 20ch;
-    font-weight: 500;
-    opacity: 0;
-    animation: rise 0.7s ease-out 0.3s forwards;
-  }
-
-  .hero .sub {
-    margin: 14px 0 0;
-    max-width: 46ch;
-    color: var(--on-ink-dim);
-    opacity: 0;
-    animation: rise 0.7s ease-out 0.42s forwards;
-  }
-
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero .eyebrow, .hero h1, .hero .tagline, .hero .sub, .rail-meta {
-      animation: none !important;
-      opacity: 1 !important;
-      transform: none !important;
-    }
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 28px;
-    align-items: flex-end;
-    margin-top: clamp(32px, 5vw, 44px);
-  }
-
-  /* store badges */
-
-  .stores { display: flex; gap: 12px; flex-wrap: wrap; }
-
-  .store {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border: 1px solid var(--line-on-ink);
-    border-radius: 10px;
-    padding: 11px 18px 11px 14px;
-    min-width: 178px;
-  }
-
-  .store svg { flex: none; color: var(--on-ink); }
-
-  .store .label { display: flex; flex-direction: column; line-height: 1.25; }
-  .store .label .small { font-size: 10px; letter-spacing: 0.12em; color: var(--indigo-dim); }
-  .store .label .big { font-size: 15px; font-weight: 600; }
-
-  /* countdown */
-
-  .countdown { display: flex; gap: 20px; }
-
-  .count-unit { text-align: left; }
-
-  .count-unit .n {
-    font-family: "Archivo", sans-serif;
-    font-weight: 900;
-    font-size: 34px;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .count-unit .u {
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    color: var(--on-ink-dim);
-    margin-top: 6px;
-  }
-
-  .count-note { font-size: 11px; letter-spacing: 0.12em; color: var(--indigo-dim); margin: 0 0 12px; }
-
-  /* hero rule + spec line */
-
-  .rail { margin-top: clamp(40px, 6vw, 68px); }
-  .rail-line { height: 2px; background: var(--line-on-ink); }
-
-  .rail-meta {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px 28px;
-    padding-top: 16px;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    color: var(--on-ink-dim);
-    opacity: 0;
-    animation: rise 0.5s ease-out 0.52s forwards;
-  }
-
-  /* ---------- section shell ---------- */
-
-  .band { padding-block: clamp(56px, 9vw, 92px); }
-  .band-ink { background: var(--ink); color: var(--on-ink); }
-
-  /* A lifted dark panel, so the screenshots sit on their own surface rather
-     than extending the section above into one long dark run. */
-  .band-ink-soft { background: var(--ink-soft); color: var(--on-ink); }
-  .band-ink-soft .section-head .kicker { color: var(--on-ink-dim); }
-
-  .section-head .kicker a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-  }
-
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 24px;
-    margin-bottom: clamp(32px, 5vw, 52px);
-    flex-wrap: wrap;
-  }
-
-  .section-head h2 { font-size: clamp(30px, 4.4vw, 46px); max-width: 15ch; }
-  .section-head .kicker {
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    color: var(--on-paper-dim);
-    max-width: 26ch;
-    text-align: right;
-    margin: 0;
-  }
-
-  .band-ink .section-head .kicker { color: var(--on-ink-dim); }
-
-  /* ---------- hang tags ---------- */
-
-  .tags {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(18px, 3vw, 26px);
-  }
-
-  .tag {
-    position: relative;
-    background: var(--paper-soft);
-    border: 1px solid var(--line-on-paper);
-    border-radius: 14px;
-    padding: 34px 22px 26px;
-  }
-
-  .tag::before {
-    content: "";
-    position: absolute;
-    top: -9px;
-    left: 26px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--paper);
-    border: 2px solid var(--on-paper);
-  }
-
-  .tag .code { font-size: 10px; letter-spacing: 0.14em; color: var(--brass); margin: 0 0 16px; }
-  .tag svg { margin-bottom: 18px; }
-  .tag h3 { font-size: 16px; margin-bottom: 9px; }
-  .tag p { margin: 0; color: var(--on-paper-dim); font-size: 14.5px; }
-
-  /* ---------- steps ---------- */
-
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 4vw, 40px); }
-
-  .step { border-top: 2px solid var(--indigo); padding-top: 18px; }
-
-  .step .n {
-    font-family: "Space Mono", monospace;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    color: var(--indigo-dim);
-    margin: 0 0 14px;
-  }
-
-  .step h3 {
-    font-size: 19px;
-    text-transform: none;
-    letter-spacing: 0;
-    font-weight: 700;
-    margin-bottom: 10px;
-  }
-
-  .step p { margin: 0; font-size: 14.5px; color: var(--on-ink-dim); max-width: 28ch; }
-
-  /* ---------- screenshots ---------- */
-
-  .screens-scroll {
-    display: flex;
-    gap: clamp(16px, 2.5vw, 26px);
-    overflow-x: auto;
-    padding-bottom: 18px;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .screen {
-    flex: none;
-    width: clamp(190px, 22vw, 236px);
-    scroll-snap-align: start;
-  }
-
-  .screen img {
-    width: 100%;
-    height: auto;
-    border-radius: 20px;
-    border: 1px solid var(--line-on-ink);
-    background: var(--ink-soft);
-    display: block;
-  }
-
-  .screen .cap { margin: 14px 0 0; }
-  .screen .cap b {
-    display: block;
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .screen .cap span { font-size: 13px; color: var(--on-ink-dim); line-height: 1.45; }
-
-  /* The lead paragraph follows the heading directly, so the head's usual
-     generous gap would read as a disconnect between the two. */
-  #screens .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); }
-
-  .screens-lead {
-    max-width: 62ch;
-    margin: 0 0 clamp(28px, 4vw, 40px);
-    font-size: clamp(16px, 1.7vw, 18px);
-    line-height: 1.55;
-    color: var(--on-ink);
-  }
-
-  .screens-note {
-    font-size: 12px;
-    color: var(--on-ink-dim);
-    margin: 18px 0 0;
-    max-width: 60ch;
-  }
-
-
-  /* ---------- launch band ---------- */
-
-  .launch-inner {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: clamp(28px, 5vw, 56px);
-    align-items: center;
-  }
-
-  .launch-inner h2 { font-size: clamp(28px, 4vw, 42px); max-width: 13ch; }
-  .launch-inner p { color: var(--on-paper-dim); max-width: 40ch; }
-
-  .launch-dates {
-    border: 1px solid var(--line-on-paper);
-    border-radius: 14px;
-    padding: 24px;
-    background: var(--paper-soft);
-  }
-
-  .launch-dates div { display: flex; justify-content: space-between; padding-block: 11px; gap: 16px; }
-  .launch-dates div + div { border-top: 1px dashed var(--line-on-paper); }
-  .launch-dates dt { font-size: 11px; letter-spacing: 0.13em; color: var(--on-paper-dim); }
-  .launch-dates dd { margin: 0; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
-
-  /* ---------- team ---------- */
-
-  .team { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(18px, 3vw, 26px); }
-
-  .member {
-    border: 1px solid var(--line-on-ink);
-    border-radius: 14px;
-    padding: 26px 24px;
-  }
-
-  .member .role { font-size: 11px; letter-spacing: 0.14em; color: var(--indigo-dim); margin: 0 0 10px; }
-  .member h3 { font-size: 22px; text-transform: none; letter-spacing: -0.01em; margin-bottom: 8px; }
-  .member a { font-size: 14px; color: var(--on-ink-dim); text-decoration: none; border-bottom: 1px solid var(--line-on-ink); }
-  .member a:hover { color: var(--on-ink); border-color: var(--indigo-dim); }
-
-  /* ---------- faq ---------- */
-
-  .faq { border-top: 1px solid var(--line-on-paper); }
-
-  .faq details { border-bottom: 1px solid var(--line-on-paper); }
-
-  .faq summary {
-    cursor: pointer;
-    list-style: none;
-    padding-block: 20px;
-    font-weight: 600;
-    font-size: 17px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-  }
-
-  .faq summary::-webkit-details-marker { display: none; }
-
-  .faq summary::after {
-    content: "+";
-    font-family: "Space Mono", monospace;
-    font-size: 20px;
-    color: var(--indigo);
-    flex: none;
-  }
-
-  .faq details[open] summary::after { content: "\2013"; }
-
-  .faq p { margin: 0 0 22px; color: var(--on-paper-dim); max-width: 62ch; }
-
-  /* ---------- footer ---------- */
-
-  .label { background: var(--ink); color: var(--on-ink); padding-block: clamp(44px, 7vw, 72px) 28px; }
-
-  .label-top {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-    padding-bottom: clamp(30px, 5vw, 48px);
-    border-bottom: 1px dashed var(--line-on-ink);
-  }
-
-  .label-top dt { font-size: 11px; letter-spacing: 0.14em; color: var(--indigo-dim); margin-bottom: 8px; }
-  .label-top dd { margin: 0; font-size: 15px; }
-  .label-top dd a { text-decoration: none; border-bottom: 1px solid var(--line-on-ink); }
-  .label-top dd a:hover { border-color: var(--indigo-dim); }
-
-  .label-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 22px;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .label-bottom .word {
-    font-family: "Archivo", sans-serif;
-    font-weight: 900;
-    text-transform: uppercase;
-    font-size: 20px;
-    letter-spacing: -0.02em;
-  }
-
-  .label-bottom .note { font-size: 12px; color: var(--on-ink-dim); letter-spacing: 0.06em; }
-
-  @media (max-width: 860px) {
-    .nav-links { display: none; }
-    .tags, .steps, .team { grid-template-columns: 1fr; }
-    .launch-inner { grid-template-columns: 1fr; }
-    .label-top { grid-template-columns: repeat(2, 1fr); }
-    .section-head { align-items: flex-start; }
-    .section-head .kicker { text-align: left; }
-    .hero-actions { gap: 24px; }
-  }
+@font-face{font-family:"Darker Grotesque";font-weight:900;font-display:swap;src:url(fonts/darker-grotesque-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Darker Grotesque";font-weight:800;font-display:swap;src:url(fonts/darker-grotesque-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:400;font-display:swap;src:url(fonts/work-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:600;font-display:swap;src:url(fonts/work-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-weight:600;font-display:swap;src:url(fonts/bodoni-moda-latin-600-normal.woff2) format("woff2")}
+:root{--ink:#18181b;--yellow:#ffcb2e;--coral:#ff6a45;--blue:#2f45e6;--pink:#ffb5d2;--green:#0c6b4a;--display:"Darker Grotesque","Arial Black",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:900;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(58px,8.6vw,124px);line-height:.8}
+h1 span{display:block;text-wrap:nowrap}
+h2{font-size:clamp(46px,6.2vw,86px);line-height:.84}
+h3{font-size:clamp(30px,3vw,40px);line-height:.95}
+p{margin:0;max-width:44ch}
+.lead{font-size:clamp(18px,1.6vw,21px);margin-top:22px}
+.band{padding:clamp(64px,8vw,120px) max(5vw,20px)}
+.in{max-width:1240px;margin:0 auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.phone{width:min(100%,300px);border:9px solid var(--ink);border-radius:44px;background:var(--ink)}
+
+nav{position:sticky;top:0;z-index:9;background:var(--ink);color:#fff;padding:0 max(5vw,20px)}
+nav .in{height:60px;display:flex;align-items:center;gap:28px}
+nav a{text-decoration:none;font-weight:600;font-size:15px}
+nav .logo{display:flex;align-items:center;gap:10px;font:600 25px/1 "Bodoni Moda",Georgia,serif;margin-right:auto}
+nav .logo svg{width:25px;height:30px}
+nav a:not(.logo):hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+.hero{background:var(--yellow);overflow:hidden;position:relative}
+.rail{position:relative;display:flex;justify-content:center;padding-top:20px;height:clamp(150px,20vw,290px)}
+.rail::before{content:"";position:absolute;left:0;right:0;top:calc(20px + clamp(8px,1.05vw,15px));height:clamp(6px,.8vw,11px);background:var(--ink)}
+.rail img{flex:none;position:relative;width:clamp(120px,16.5vw,238px);height:auto;align-self:flex-start;margin:0 clamp(-26px,-2vw,-12px);transform-origin:50% 6%;rotate:var(--r);animation:sway 5s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes sway{to{rotate:calc(var(--r)*-.5)}}
+.hero .copy{padding:clamp(34px,5vw,72px) max(5vw,20px) clamp(48px,6vw,88px)}
+.hero .in{display:grid;grid-template-columns:1.5fr 1fr;gap:36px clamp(32px,6vw,96px);align-items:end}
+.when{border-top:4px solid var(--ink);padding-top:16px}
+.when b{display:block;font:900 clamp(38px,4vw,56px)/1.05 var(--display);letter-spacing:-.02em;margin-bottom:4px}
+.count{display:flex;gap:26px;margin-top:16px;font-size:15px}
+.count span{display:block;font:900 44px/.8 var(--display);font-variant-numeric:tabular-nums}
+
+.covers{background:var(--coral)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+button{font:600 16px "Work Sans",sans-serif;cursor:pointer;color:inherit}
+.arrows button{width:56px;height:56px;border-radius:50%;border:3px solid var(--ink);background:none;font-size:22px}
+.arrows button:hover{background:var(--ink);color:#fff}
+.strip{display:flex;gap:clamp(18px,2.4vw,34px);overflow-x:auto;scroll-snap-type:x mandatory;margin:clamp(32px,4vw,56px) calc(-1*max(5vw,20px)) 0;padding:0 max(5vw,20px) 12px;scroll-padding:0 max(5vw,20px);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.cover{flex:none;width:min(78vw,400px);scroll-snap-align:start}
+.art{display:grid;grid-template:repeat(4,1fr)/1.45fr 1fr;gap:5px;aspect-ratio:1;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 34px rgba(90,20,0,.28)}
+.art div{position:relative;overflow:hidden}
+.art div:first-child{grid-row:1/5}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:3%}
+.art div:first-child img{transform:scale(1.12)}
+.cover ol{list-style:none;margin:18px 0 0;padding:0}
+.cover li{display:flex;justify-content:space-between;border-top:2px solid rgba(24,24,27,.9);padding:6px 0;font-size:16px}
+.cover li b{font-weight:600}
+
+.week{background:var(--w,#ffe9a8);transition:background .35s}
+.week .phone{margin:auto}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:30px}
+.sw button{height:92px;border-radius:14px;border:3px solid var(--ink);display:flex;align-items:end;padding:8px 9px;font-size:14px}
+.sw button[aria-pressed=true]{box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px var(--ink)}
+
+.scan{background:var(--blue);color:#fff}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(36px,5vw,64px)}
+.pair article{display:grid;grid-template-columns:minmax(150px,270px) 1fr;gap:clamp(20px,2.4vw,36px);align-items:center}
+.pair p{margin-top:12px}
+.wear{background:var(--pink)}
+
+.later{background:var(--ink);color:#fff;padding-block:clamp(44px,5vw,72px)}
+.later .in{display:grid;grid-template-columns:auto 1fr 1fr;gap:24px clamp(28px,5vw,80px);align-items:start}
+.later p{margin-top:8px}
+
+.launch{background:var(--yellow)}
+.launch .big{font:900 clamp(76px,20.5vw,290px)/.72 var(--display);letter-spacing:-.045em;margin:0 0 .3em -.03em}
+.launch .row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px clamp(24px,4vw,64px)}
+.launch .row p{border-top:4px solid var(--ink);padding-top:14px}
+.launch .row b{display:block;font:900 32px/1 var(--display)}
+
+.team{background:var(--green);color:#fff}
+.team .two{align-items:end}
+.people{display:grid;gap:22px}
+.people div{border-top:4px solid #fff;padding-top:12px}
+.people h3{font-size:clamp(38px,4.4vw,60px)}
+
+.faq .two{align-items:start;grid-template-columns:.8fr 1.2fr}
+details{border-top:3px solid var(--ink)}
+details:last-child{border-bottom:3px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font:800 26px/1.05 var(--display)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:34px;line-height:.7}
+details[open] summary::after{content:"\2013"}
+details p{padding:0 0 22px;max-width:58ch}
+
+footer{background:var(--coral);padding:clamp(40px,5vw,72px) max(5vw,20px) 32px}
+footer .in{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:end;justify-content:space-between}
+footer .logo{display:flex;align-items:center;gap:.16em;font:600 clamp(64px,13vw,180px)/.8 "Bodoni Moda",Georgia,serif}
+footer .logo svg{width:.72em;height:.86em}
+footer ul{list-style:none;margin:0;padding:0;font-weight:600;line-height:1.9}
+
+@media(max-width:820px){
+ nav a:not(.logo):not(.keep){display:none}
+ .two,.hero .in,.pair,.later .in,.launch .row,.faq .two{grid-template-columns:1fr}
+ .rail{height:175px;justify-content:flex-start;margin-left:-40px}
+ .pair article{grid-template-columns:minmax(0,150px) 1fr;align-items:start}
+ .pair .phone{border-width:5px;border-radius:26px}
+ .sw{grid-template-columns:repeat(3,1fr)}.sw button{height:74px}
+ .arrows{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rail img{animation:none}.week{transition:none}}
 </style>
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link
-  href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Bodoni+Moda:wght@600&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
-  rel="stylesheet"
-/>
 </head>
 <body>
-<!--
-  The Flixit mark, defined once and reused via <use> wherever it appears.
 
-  Single flat color, no gradient. `currentColor` means the mark inherits the
-  text color of whatever section it sits in, so it is cream on the ink nav and
-  hero, and would come out ink on a cream section without any change here. One
-  definition, correct on either ground. The gradient version still exists for
-  the app icon (brand/flixit-app-icon.svg); it just isn't used on the site.
--->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <g id="flixitMark" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M58 44 V34 A10 10 0 1 0 38 34" />
-      <path d="M58 44 C56 62 50 80 46 96" />
-      <path d="M58 44 C70 42 84 40 96 36" />
-      <path d="M52 70 C61 69 71 67 80 64" />
-    </g>
-  </defs>
-</svg>
-
-<nav class="nav">
-  <div class="wrap">
-    <a class="word" href="#top">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#flixitMark" /></svg>
-      Flixit
-    </a>
-    <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#screens">The app</a>
-      <a href="#launch">Launch</a>
-      <a href="#team">Team</a>
-      <a href="#faq">FAQ</a>
-    </div>
-    <a class="nav-cta" href="#screens">See the app</a>
-  </div>
-</nav>
+<nav><div class="in">
+  <a class="logo" href="#top"><svg viewBox="28 14 78 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M58 44 V34 A10 10 0 1 0 38 34"/><path d="M58 44 C56 62 50 80 46 96"/><path d="M58 44 C70 42 84 40 96 36"/><path d="M52 70 C61 69 71 67 80 64"/></g></svg>Flixit</a>
+  <a href="#covers">Outfits</a><a href="#week">Colors</a><a href="#scan">Scan</a><a href="#team">Team</a><a class="keep" href="mailto:flixitteam@gmail.com">Contact</a>
+</div></nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow mono">WARDROBE INTELLIGENCE, TAGGED &amp; SORTED</p>
-    <svg class="hero-mark" viewBox="0 0 120 120" role="img" aria-label="Flixit"><use href="#flixitMark" /></svg>
-    <h1>Flixit</h1>
-    <p class="tagline">Your closet. Your style. Your next move.</p>
-    <p class="sub">
-      Flixit turns the clothes you already own into daily outfits, and helps you find better
-      prices on everything else, one scan of your closet at a time.
-    </p>
-
-    <div class="hero-actions">
-      <div class="stores">
-        <div class="store">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="6" y="2" width="12" height="20" rx="3" /><path d="M11 18.5h2" />
-          </svg>
-          <span class="label">
-            <span class="small mono">COMING SOON</span>
-            <span class="big">App Store</span>
-          </span>
-        </div>
-        <div class="store">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 3.5v17a1 1 0 0 0 1.5.9l13-8.5a1 1 0 0 0 0-1.7l-13-8.6A1 1 0 0 0 5 3.5z" />
-          </svg>
-          <span class="label">
-            <span class="small mono">COMING SOON</span>
-            <span class="big">Google Play</span>
-          </span>
-        </div>
-      </div>
-
-      <div>
-        <p class="count-note mono">UNTIL LAUNCH</p>
-        <div class="countdown" id="countdown">
-          <div class="count-unit"><div class="n" id="cd-d">00</div><div class="u mono">DAYS</div></div>
-          <div class="count-unit"><div class="n" id="cd-h">00</div><div class="u mono">HRS</div></div>
-          <div class="count-unit"><div class="n" id="cd-m">00</div><div class="u mono">MIN</div></div>
-        </div>
-      </div>
+  <div class="rail" aria-hidden="true"><img src="clothes/hung-knit.svg" alt="" style="--r:5deg;--d:-0.0s"><img src="clothes/hung-sweater.svg" alt="" style="--r:-3deg;--d:-0.7s"><img src="clothes/hung-chinos.svg" alt="" style="--r:2deg;--d:-1.4s"><img src="clothes/hung-tee.svg" alt="" style="--r:-4deg;--d:-2.1s"><img src="clothes/hung-jacket.svg" alt="" style="--r:3deg;--d:-2.8s"><img src="clothes/hung-jeans.svg" alt="" style="--r:-2deg;--d:-3.5s"><img src="clothes/hung-overshirt.svg" alt="" style="--r:4deg;--d:-4.2s"><img src="clothes/hung-sweater.svg" alt="" style="--r:-4deg;--d:-4.9s"><img src="clothes/hung-tee.svg" alt="" style="--r:3deg;--d:-5.6s"></div>
+  <div class="copy"><div class="in">
+    <div>
+      <h1><span>Your closet.</span> <span>Your style.</span> <span>Your next move.</span></h1>
+      <p class="lead">Flixit is an app that turns the clothes you already own into outfits, every day. When you do want something new, scan it first and see what it costs online.</p>
     </div>
-
-    <!--
-      A rule with real information on it, rather than a row of icons. Repeating
-      the mark five times diluted it and read as decoration; two pieces of true
-      metadata at either end of a hairline read as a spec line. The mark stays
-      singular, which is where its strength is.
-    -->
-    <div class="rail">
-      <div class="rail-line"></div>
-      <div class="rail-meta mono">
-        <span>BUILT IN FREMONT, CALIFORNIA</span>
-        <span>IOS &amp; ANDROID</span>
-      </div>
+    <div class="when">
+      <b>January 1, 2027</b>
+      App Store first, then Google Play
+      <div class="count" id="count"><div><span id="cd-d">00</span>days</div><div><span id="cd-h">00</span>hours</div><div><span id="cd-m">00</span>minutes</div></div>
     </div>
-  </div>
+  </div></div>
 </header>
 
-<section class="band" id="features">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Six tags. One closet, sorted.</h2>
-      <p class="kicker mono">EVERYTHING FLIXIT DOES, IN ONE PLACE</p>
-    </div>
-
-    <div class="tags">
-      <article class="tag">
-        <p class="code mono">01 / WARDROBE SCAN</p>
-        <svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="#3346e0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 15V9a4 4 0 0 1 4-4h6"/><path d="M33 5h6a4 4 0 0 1 4 4v6"/><path d="M5 33v6a4 4 0 0 0 4 4h6"/><path d="M43 33v6a4 4 0 0 1-4 4h-6"/><path d="M24.5 23.5v-5a4 4 0 1 0-4 4"/><path d="M24.5 23.5 13 34h23z"/>
-        </svg>
-        <h3>Scan your closet</h3>
-        <p>Photograph your closet once and Flixit picks out each item, so you're not adding clothes one at a time.</p>
-      </article>
-
-      <article class="tag">
-        <p class="code mono">02 / TODAY</p>
-        <svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="#3346e0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M40 13c.8 7 .8 15 0 22"/><rect x="8" y="10" width="26" height="28" rx="5" transform="skewX(-5) translate(2 0)"/><path d="M17.5 31c2-4.5 4.8-8.6 8.2-12" transform="skewX(-5) translate(2 0)"/>
-        </svg>
-        <h3>Outfits like album covers</h3>
-        <p>Open the app and flick through outfits made from your own clothes. The whole screen changes color every week.</p>
-      </article>
-
-      <article class="tag">
-        <p class="code mono">03 / OUTFIT PLANNER</p>
-        <svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="#3346e0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="6.5" y="11" width="35" height="32" rx="6"/><path d="M6.5 21.5c12 .8 23 .6 35-.6"/><path d="M15 14V8.5a2.5 2.5 0 0 1 5 0"/><path d="M28 14V8.5a2.5 2.5 0 0 1 5 0"/><path d="M17.5 31.5c1.9 1.3 3.5 2.9 4.8 4.7 2.2-3.3 5-6.1 8.2-8.4"/>
-        </svg>
-        <h3>Plan your outfits</h3>
-        <p>A full outfit every day, built from what's already in your closet. Don't like it? Switch it up.</p>
-      </article>
-
-      <article class="tag">
-        <p class="code mono">04 / PRICE MATCH</p>
-        <svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="#3346e0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12V9a4 4 0 0 1 4-4h3"/><path d="M36 5h3a4 4 0 0 1 4 4v3"/><path d="M5 36v3a4 4 0 0 0 4 4h3"/><path d="M43 36v3a4 4 0 0 1-4 4h-3"/><path d="M26 13h6a3 3 0 0 1 3 3v6L22 35a2.5 2.5 0 0 1-3.5 0l-5.5-5.5a2.5 2.5 0 0 1 0-3.5z"/><circle cx="28.5" cy="19.5" r="1.75"/>
-        </svg>
-        <h3>Find the best price</h3>
-        <p>Scan something in a store, and Flixit works out what it is and looks up what it costs online before you pay full price.</p>
-      </article>
-
-      <article class="tag">
-        <p class="code mono">05 / FLIXNDER · COMING LATER</p>
-        <svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="#3346e0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M11 16c-.6 6-.6 11 0 16"/><path d="M17.5 12c-.8 8-.8 16 0 24"/><rect x="23" y="9" width="19" height="30" rx="5" transform="rotate(10 32.5 24)"/>
-        </svg>
-        <h3>Swipe on Flixnder</h3>
-        <p>Swipe right on the pieces you like. Every swipe teaches Flixit what your style actually is.</p>
-      </article>
-
-      <article class="tag">
-        <p class="code mono">06 / STYLE FYP · COMING LATER</p>
-        <svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="#3346e0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-          <g transform="skewX(-6) translate(2.6 0)"><rect x="7" y="7" width="14" height="19" rx="4"/><rect x="27" y="7" width="14" height="11" rx="4"/><rect x="7" y="32" width="14" height="9" rx="4"/><rect x="27" y="24" width="14" height="17" rx="4"/></g>
-        </svg>
-        <h3>Your Style FYP</h3>
-        <p>A feed that reorders itself around what you swipe and save. Not what someone paid to put in front of you.</p>
-      </article>
-    </div>
+<section class="band covers" id="covers"><div class="in">
+  <div class="top">
+    <div><h2>Outfits like album covers</h2>
+    <p class="lead">Open the app and flick through a new set of outfits every day, all made from your own clothes. Pick one and wear it.</p></div>
+    <div class="arrows"><button id="prev" aria-label="Previous outfits">&larr;</button><button id="next" aria-label="Next outfits">&rarr;</button></div>
   </div>
-</section>
+  <div class="strip" id="strip" tabindex="0" role="region" aria-label="Sample outfits"></div>
+</div></section>
 
-<section class="band band-ink" id="how">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>The app that knows your closet better than you do.</h2>
-      <p class="kicker mono">THREE STEPS, START TO OUTFIT</p>
-    </div>
-
-    <div class="steps">
-      <div class="step">
-        <p class="n">STEP 01 · WHAT YOU OWN</p>
-        <h3>Your wardrobe becomes your personal fashion database.</h3>
-        <p>Scan your closet or add pieces one by one. Every item gets tagged by type, color, and brand.</p>
-      </div>
-      <div class="step">
-        <p class="n">STEP 02 · WHAT YOU WEAR</p>
-        <h3>Flixit puts your outfits together.</h3>
-        <p>Flick through a set of outfits each day, all built from your own closet, and pick the one you want to wear.</p>
-      </div>
-      <div class="step">
-        <p class="n">STEP 03 · WHAT YOU WANT</p>
-        <h3>Flixit checks the price before you buy.</h3>
-        <p>Scan something new in a store and see what it goes for online first.</p>
-      </div>
-    </div>
+<section class="band week" id="week"><div class="in two">
+  <div>
+    <h2>A new color every week</h2>
+    <p class="lead">Every Monday the app changes color. Tap one to see it.</p>
+    <div class="sw" id="sw"></div>
   </div>
-</section>
+  <img class="phone" id="weekshot" src="screenshots/weekly/0.webp" alt="The Today screen in the selected color" width="585" height="1200">
+</div></section>
 
-<section class="band band-ink-soft" id="screens">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>The app is nearly finished.</h2>
-      <p class="kicker mono">WHERE THE BUILD STANDS</p>
-    </div>
-
-    <p class="screens-lead">
-      This is the app today. What's left before launch is testing on real phones and the small
-      touch-ups that come out of it.
-    </p>
-
-    <div class="screens-scroll">
-      <figure class="screen">
-        <img src="screenshots/today.png" alt="The Today screen, showing an outfit as an album cover" width="780" height="1600" loading="lazy" />
-        <figcaption class="cap"><b>Today</b><span>Your outfits as album covers. Flick through and pick one.</span></figcaption>
-      </figure>
-      <figure class="screen">
-        <img src="screenshots/today-weekly.png" alt="The Today screen in a different weekly color" width="780" height="1600" loading="lazy" />
-        <figcaption class="cap"><b>A new color every week</b><span>Every Monday the whole screen changes color.</span></figcaption>
-      </figure>
-      <figure class="screen">
-        <img src="screenshots/closet.png" alt="The Closet tab, showing a grid of clothes" width="780" height="1600" loading="lazy" />
-        <figcaption class="cap"><b>Closet</b><span>Every piece you own, tagged by type, color and brand.</span></figcaption>
-      </figure>
-      <figure class="screen">
-        <img src="screenshots/planner.png" alt="The Planner tab, showing a full outfit" width="780" height="1600" loading="lazy" />
-        <figcaption class="cap"><b>Today's fit</b><span>A full outfit from your own closet. Switch it up if you're not feeling it.</span></figcaption>
-      </figure>
-      <figure class="screen">
-        <img src="screenshots/scan-closet.png" alt="Scan Closet, listing the items found in one photo" width="780" height="1600" loading="lazy" />
-        <figcaption class="cap"><b>Scan your closet</b><span>One photo of the rack, and Flixit lists what it found for you to check.</span></figcaption>
-      </figure>
-      <figure class="screen">
-        <img src="screenshots/scan-result.png" alt="The Scan tab after identifying a jacket" width="780" height="1600" loading="lazy" />
-        <figcaption class="cap"><b>Scan &amp; price match</b><span>Scan it in the store, then look up what it costs online.</span></figcaption>
-      </figure>
-    </div>
-
-    <p class="screens-note">
-      Shown with a sample closet.
-    </p>
+<section class="band scan" id="scan"><div class="in">
+  <h2>Point your camera at it</h2>
+  <div class="pair">
+    <article><img class="phone " src="screenshots/scan-closet.webp" alt="Scan Closet listing five items found in one photo of a clothes rack" width="585" height="1200" loading="lazy"><div><h3>Scan your whole closet</h3><p>Take one photo of the rack. Flixit lists every piece it finds, you fix anything it got wrong, and it's all saved.</p></div></article>
+    <article><img class="phone " src="screenshots/scan-result.webp" alt="The Scan tab showing a denim jacket it identified" width="585" height="1200" loading="lazy"><div><h3>Check before you buy</h3><p>See something in a store? Scan it. Flixit works out what it is and searches what it goes for online.</p></div></article>
   </div>
-</section>
+</div></section>
 
-<section class="band" id="launch">
-  <div class="wrap">
-    <div class="launch-inner">
-      <div>
-        <h2>Coming to iPhone and Android.</h2>
-        <p>
-          Flixit launches on the App Store on January 1, 2027,
-          with Google Play following shortly after.
-        </p>
-      </div>
-
-      <dl class="launch-dates">
-        <div><dt class="mono">FOUNDED</dt><dd class="mono">June 2, 2026</dd></div>
-        <div><dt class="mono">LAUNCH DATE</dt><dd class="mono">January 1, 2027</dd></div>
-        <div><dt class="mono">PLATFORMS</dt><dd>iOS · Android</dd></div>
-        <div><dt class="mono">WEB</dt><dd class="mono">flixit.info</dd></div>
-      </dl>
-    </div>
+<section class="band wear"><div class="in">
+  <h2>Everything you own, ready to wear</h2>
+  <div class="pair">
+    <article><img class="phone " src="screenshots/closet.webp" alt="The Closet tab, a grid of clothes with colors" width="585" height="1200" loading="lazy"><div><h3>Your closet</h3><p>Every piece in one place, sorted by type, color and brand. The photos are private to your account.</p></div></article>
+    <article><img class="phone " src="screenshots/planner.webp" alt="The Planner tab with a full outfit from top to accessory" width="585" height="1200" loading="lazy"><div><h3>Today's fit</h3><p>A full outfit, top to shoes. Not feeling it? Hit Switch it up and get another one.</p></div></article>
   </div>
-</section>
+</div></section>
 
-<section class="band band-ink" id="team">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Built by two people who got tired of staring at a full closet.</h2>
-      <p class="kicker mono">FOUNDERS</p>
-    </div>
+<section class="band later"><div class="in">
+  <h3>Coming later</h3>
+  <div><h3>Flixnder</h3><p>Swipe right on clothes you like and Flixit learns your style.</p></div>
+  <div><h3>Style FYP</h3><p>A feed that reorders itself around what you swipe and save.</p></div>
+</div></section>
 
-    <div class="team">
-      <article class="member">
-        <p class="role mono">FOUNDER</p>
-        <h3>Shaarav Jain</h3>
-        <a href="mailto:shaaravj@gmail.com">shaaravj@gmail.com</a>
-      </article>
-      <article class="member">
-        <p class="role mono">CO-FOUNDER</p>
-        <h3>Maahit Anand</h3>
-        <a href="mailto:maahit.anand@gmail.com">maahit.anand@gmail.com</a>
-      </article>
-    </div>
+<section class="band launch" id="launch"><div class="in">
+  <p class="big" aria-label="Launching January 1, 2027">January 1</p>
+  <div class="row">
+    <p><b>iPhone</b>Launching first, on the App Store.</p>
+    <p><b>Android</b>Following on Google Play after Google's two-week testing period.</p>
+    <p><b>Want to talk?</b><a href="mailto:flixitteam@gmail.com">flixitteam@gmail.com</a></p>
   </div>
-</section>
+</div></section>
 
-<section class="band" id="faq">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Questions, answered.</h2>
-      <p class="kicker mono">STILL CURIOUS? <a href="mailto:flixitteam@gmail.com">FLIXITTEAM@GMAIL.COM</a></p>
-    </div>
-
-    <div class="faq">
-      <details open>
-        <summary>When does Flixit launch?</summary>
-        <p>January 1, 2027, on the App Store. Google Play follows
-           shortly after. Google requires a two-week testing period before a new app can go live.</p>
-      </details>
-      <details>
-        <summary>How does the closet scan work?</summary>
-        <p>You take one photo of your closet or a rack of clothes, and Flixit identifies the individual items in it. You review what it found and fix the category, color, or brand on anything it got wrong before it saves to your wardrobe.</p>
-      </details>
-      <details>
-        <summary>Do I have to add every item by hand?</summary>
-        <p>No. Scanning your closet adds several pieces at once. You can still add items one at a time when you want full control, and you can delete anything later.</p>
-      </details>
-      <details>
-        <summary>Who can see my wardrobe photos?</summary>
-        <p>Only you. Wardrobe photos are stored privately against your own account, and Flixit doesn't make them visible to other users.</p>
-      </details>
-      <details>
-        <summary>What will it cost?</summary>
-        <p>Pricing hasn't been finalized. We'll announce it closer to launch.</p>
-      </details>
-      <details>
-        <summary>Does it work on both iPhone and Android?</summary>
-        <p>Yes. Flixit is built as a single app for both, so it launches on iOS and Android at the same time.</p>
-      </details>
-    </div>
+<section class="band team" id="team"><div class="in two">
+  <div><h2>Built by two friends in Fremont</h2>
+  <p class="lead">We started Flixit in June 2026. Most fashion apps want you to buy more clothes. We wanted one that helps you wear the ones you have.</p></div>
+  <div class="people">
+    <div><h3>Shaarav Jain</h3>Founder, <a href="mailto:shaaravj@gmail.com">shaaravj@gmail.com</a></div>
+    <div><h3>Maahit Anand</h3>Co-founder, <a href="mailto:maahit.anand@gmail.com">maahit.anand@gmail.com</a></div>
   </div>
-</section>
+</div></section>
 
-<footer class="label">
-  <div class="wrap">
-    <dl class="label-top">
-      <div>
-        <dt class="mono">EST.</dt>
-        <dd class="mono">06.02.2026</dd>
-      </div>
-      <div>
-        <dt class="mono">LAUNCHING</dt>
-        <dd class="mono">01.01.2027</dd>
-      </div>
-      <div>
-        <dt class="mono">FOUNDERS</dt>
-        <dd>Shaarav Jain &amp; Maahit Anand</dd>
-      </div>
-      <div>
-        <dt class="mono">CONTACT</dt>
-        <dd><a href="mailto:flixitteam@gmail.com">flixitteam@gmail.com</a><br /><a href="mailto:shaaravj@gmail.com">shaaravj@gmail.com</a><br /><a href="mailto:maahit.anand@gmail.com">maahit.anand@gmail.com</a></dd>
-      </div>
-    </dl>
-
-    <div class="label-bottom">
-      <span class="word">Flixit</span>
-      <span class="note mono">MADE FOR EVERY CLOSET · <a href="/privacy/">PRIVACY</a> · FLIXIT.INFO</span>
-    </div>
+<section class="band faq" id="faq"><div class="in two">
+  <h2>Questions</h2>
+  <div>
+    <details open><summary>When does it launch?</summary><p>January 1, 2027, on the App Store. Google Play comes after, because Google requires a two-week test before a new app can go live.</p></details>
+    <details><summary>Do I have to add every item by hand?</summary><p>No. One photo of your closet adds several pieces at once. You can still add things one at a time, and delete anything later.</p></details>
+    <details><summary>Who can see my photos?</summary><p>Only you. They're stored privately against your account and never shown to other users.</p></details>
+    <details><summary>What will it cost?</summary><p>We haven't finalized pricing. We'll announce it closer to launch.</p></details>
+    <details><summary>Will it work on iPhone and Android?</summary><p>Yes, it's one app built for both.</p></details>
   </div>
-</footer>
+</div></section>
+
+<footer><div class="in">
+  <div class="logo"><svg viewBox="28 14 78 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M58 44 V34 A10 10 0 1 0 38 34"/><path d="M58 44 C56 62 50 80 46 96"/><path d="M58 44 C70 42 84 40 96 36"/><path d="M52 70 C61 69 71 67 80 64"/></g></svg>Flixit</div>
+  <ul><li><a href="mailto:flixitteam@gmail.com">flixitteam@gmail.com</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/delete-account/">Delete your account</a></li></ul>
+</div></footer>
 
 <script>
-  (function () {
-    var LAUNCH = new Date("2027-01-01T00:00:00");
-    var d = document.getElementById("cd-d");
-    var h = document.getElementById("cd-h");
-    var m = document.getElementById("cd-m");
+{
+const $ = id => document.getElementById(id);
+const LAUNCH = new Date("2027-01-01T00:00:00");
+const pad = n => String(n).padStart(2, "0");
+const tick = () => {
+  const mins = Math.floor((LAUNCH - new Date()) / 60000);
+  // Past the date, hide the counter instead of claiming the app is out.
+  if (mins < 0) { $("count").hidden = true; $("count").style.display = "none"; return; }
+  $("cd-d").textContent = pad(Math.floor(mins / 1440));
+  $("cd-h").textContent = pad(Math.floor(mins / 60) % 24);
+  $("cd-m").textContent = pad(mins % 60);
+};
+tick(); setInterval(tick, 30000);
 
-    function pad(n) { return n < 10 ? "0" + n : String(n); }
+const NAMES = { tee: "Cream tee", sweater: "Rust sweater", knit: "Grey sweater", jeans: "Black jeans", chinos: "Khakis", jacket: "Denim jacket", overshirt: "Olive overshirt", sneakers: "White sneakers", boots: "Black boots", belt: "Leather belt" };
+const COVERS = [
+  ["sweater", "chinos", "jacket", "sneakers", "belt", "#ffe08a"],
+  ["tee", "jeans", "overshirt", "boots", "belt", "#ff9fc4"],
+  ["knit", "chinos", "jacket", "boots", "belt", "#bfe3c4"],
+  ["tee", "chinos", "jacket", "sneakers", "belt", "#8fb8ff"],
+  ["sweater", "jeans", "overshirt", "sneakers", "belt", "#cbb8ff"],
+  ["knit", "jeans", "jacket", "sneakers", "belt", "#ffd0a6"],
+];
+const SLOTS = ["Top", "Bottom", "Outerwear", "Shoes", "Accessory"];
+$("strip").innerHTML = COVERS.map(c => {
+  const items = c.slice(0, 5), bg = c[5];
+  return `<div class="cover"><div class="art">${items.map((k, i) => `<div style="background:color-mix(in srgb, ${bg} ${[100, 60, 80, 45, 70][i]}%, #fff)"><img src="clothes/${k}.svg" alt="" loading="lazy"></div>`).join("")}</div><ol>${items.map((k, i) => `<li><b>${SLOTS[i]}</b>${NAMES[k]}</li>`).join("")}</ol></div>`;
+}).join("");
+const step = d => $("strip").scrollBy({ left: d * ($("strip").firstElementChild.offsetWidth + 30), behavior: "smooth" });
+$("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
 
-    function tick() {
-      var ms = LAUNCH - new Date();
-      if (ms <= 0) {
-        d.textContent = "00"; h.textContent = "00"; m.textContent = "00";
-        document.querySelector(".count-note").textContent = "LAUNCH DAY";
-        return;
-      }
-      var mins = Math.floor(ms / 60000);
-      d.textContent = pad(Math.floor(mins / 1440));
-      h.textContent = pad(Math.floor(mins / 60) % 24);
-      m.textContent = pad(mins % 60);
-    }
-
-    tick();
-    setInterval(tick, 30000);
-
-    var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
-    var sections = links
-      .map(function (a) { return document.querySelector(a.getAttribute("href")); })
-      .filter(Boolean);
-
-    if ("IntersectionObserver" in window) {
-      var obs = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (e) {
-            if (!e.isIntersecting) return;
-            links.forEach(function (a) {
-              a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
-            });
-          });
-        },
-        { rootMargin: "-50% 0px -45% 0px" }
-      );
-      sections.forEach(function (s) { obs.observe(s); });
-    }
-  })();
+const WEEKS = [["Cream", "#f3ede3", "#ffe3a6"], ["Sage", "#e2eadb", "#a9d6a0"], ["Sky", "#dfe8f1", "#8cc4ff"], ["Blush", "#f4e2dc", "#ff9e8a"], ["Butter", "#f5ebcd", "#ffd84a"], ["Lilac", "#e9e3f1", "#bda4ff"]];
+const now = new Date();
+// Same sum the app uses, so the page opens on this week's real color.
+const week = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5 + 3) / 7) % WEEKS.length;
+$("sw").innerHTML = WEEKS.map(([n, page], i) => `<button data-i="${i}" style="background:${page}">${n}</button>`).join("");
+const pick = i => {
+  $("week").style.setProperty("--w", WEEKS[i][2]);
+  $("weekshot").src = `screenshots/weekly/${i}.webp`;
+  for (const b of $("sw").children) b.setAttribute("aria-pressed", b.dataset.i == i);
+};
+$("sw").onclick = e => { const b = e.target.closest("button"); if (b) pick(+b.dataset.i); };
+pick(week);
+}
 </script>
 </body>
 </html>
