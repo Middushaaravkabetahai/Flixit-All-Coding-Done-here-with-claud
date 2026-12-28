@@ -4,12 +4,15 @@ Three pieces, same brand, different jobs. Edit the `.html`, re-render, done.
 
 | File | Size | Where it goes | Contact details |
 |---|---|---|---|
-| `flixit-instagram-post.png` | 2160×2700 | Instagram feed (4:5) | flixit.info only |
-| `flixit-instagram-story.png` | 2160×3840 | Instagram story (9:16) | flixit.info only |
+| `flixit-instagram-post.png` | 2160×2700 | Instagram feed (4:5) | none |
+| `flixit-instagram-story.png` | 2160×3840 | Instagram story (9:16) | none |
 | `flixit-print-flyer.png` | 2550×3300 | US Letter, hand-out | flixit.info + email |
 
-**Neither Instagram piece carries a personal name or address** — they are public
-posts. The print flyer carries `flixitteam@gmail.com`, not a founder's own
+**Neither Instagram piece carries a personal name, address or URL.** No name
+or address because they are public posts. No URL because a link printed in an
+image is not tappable — on Instagram the account itself is the attribution and
+the bio carries the link. The print flyer is the opposite: paper has no bio, so
+it needs the URL, and it uses `flixitteam@gmail.com` rather than a founder's own
 address. Swap that if you want a different one; change it in
 `print-flyer.html`, not in the PNG.
 
