@@ -47,13 +47,8 @@ needs to tell a calendar from a tag at a glance. Making them gestural would
 cost legibility and buy nothing. They are siblings of the F, not copies of it:
 same drawing hand, different job.
 
-## Three places, one geometry
+## Two places, one geometry
 
-The same paths are duplicated in three files, and they drift silently:
-
-1. `brand/icons/*.svg` — the source of truth
-2. `src/components/icons.tsx` — the app's tab bar
-3. `website/index.html` — the feature cards
-
-Change one, change all three. `npm run icons:check` compares them and fails if
-they disagree.
+The paths are in `brand/icons/*.svg` (the source of truth) and
+`src/components/icons.tsx`. Change both; `npm run icons:check` fails if they
+disagree.

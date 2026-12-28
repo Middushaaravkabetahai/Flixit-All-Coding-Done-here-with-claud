@@ -1,9 +1,8 @@
 # Flixit marketing site
 
 The public info site for Flixit — `index.html` is the whole thing. One
-self-contained file: no build step, no dependencies, no framework. Fonts load
-from Google Fonts; everything else (styles, logo, icons, countdown) is inline.
-Screenshots live in `screenshots/`.
+self-contained file: no build step, no dependencies, no framework. Styles and
+script are inline; fonts, clothes and screenshots sit in their own folders.
 
 ## Live at https://flixit.info
 
@@ -31,17 +30,12 @@ connected to a host, the live site updates on every push to `main`.
 
 Things that will need updating over time:
 
-- **The launch date** appears in five places: `LAUNCH` in the `<script>` at the
-  bottom (which drives the countdown), the launch table, the footer, the FAQ,
-  and the two social-preview `<meta>` tags in the head. Change all five.
-- **The store badges** say "Coming soon" and don't link anywhere. Once the apps
-  are live, wrap each `.store` block in an `<a href="...">` to the real listing.
-- **The logo gradient** is defined once in the `<defs>` block near the top of
-  the body. Change the three `<stop>` colours there to swap variants —
-  see `brand/README.md` for the alternatives.
+- **The launch date**: the comment at the top of `index.html` lists what to
+  search for.
 - **The screenshots** in `screenshots/` use a sample closet with drawn clothes.
-  Replace them with captures from a phone (same filenames) and the site picks
-  them up.
+  Replace them with captures from a phone, same filenames.
+- **The clothes** on the rail and album covers are SVGs in `clothes/`.
+- **Fonts** are in `fonts/`, so nothing loads from Google.
 
 ## Setting this up again from scratch
 

@@ -1,10 +1,8 @@
 // Guards against the sub-marks drifting apart.
 //
-// The same five marks are drawn in three places — brand/icons/*.svg (the
-// source of truth), src/components/icons.tsx (the app's tab bar) and
-// website/index.html (the feature cards). Nothing links them, so editing one
-// and forgetting the others is silent and easy. This compares the geometry and
-// exits non-zero if they disagree.
+// The same five marks are drawn in brand/icons/*.svg (the source of truth) and
+// src/components/icons.tsx (the app's tab bar). Nothing links them, so this
+// compares the geometry and exits non-zero if they disagree.
 //
 // Run with: npm run icons:check
 import { readFileSync } from 'node:fs';
@@ -23,39 +21,35 @@ const shapes = (text) =>
   ].sort();
 
 const tsx = readFileSync('src/components/icons.tsx', 'utf8');
-const web = readFileSync('website/index.html', 'utf8');
 
-// [component name, brand filename, the label above the card on the website]
+// [component name, brand filename]
 const MARKS = {
-  fyp: ['FypIcon', 'fyp.svg', '06 / STYLE FYP'],
-  flixnder: ['FlixnderIcon', 'flixnder.svg', '05 / FLIXNDER'],
-  wardrobe: ['WardrobeIcon', 'wardrobe-scan.svg', '01 / WARDROBE SCAN'],
-  planner: ['PlannerIcon', 'planner.svg', '03 / OUTFIT PLANNER'],
-  price: ['PriceMatchIcon', 'price-match.svg', '04 / PRICE MATCH'],
+  fyp: ['FypIcon', 'fyp.svg'],
+  flixnder: ['FlixnderIcon', 'flixnder.svg'],
+  wardrobe: ['WardrobeIcon', 'wardrobe-scan.svg'],
+  planner: ['PlannerIcon', 'planner.svg'],
+  price: ['PriceMatchIcon', 'price-match.svg'],
 };
 
 let failed = 0;
-for (const [key, [component, svg, webLabel]] of Object.entries(MARKS)) {
+for (const [key, [component, svg]] of Object.entries(MARKS)) {
   const app = shapes(tsx.split(`export function ${component}`)[1].split('export function')[0]);
   const brand = shapes(readFileSync(`brand/icons/${svg}`, 'utf8'));
-  const site = shapes(web.split(webLabel)[1].split('</svg>')[0]);
 
   const join = (a) => a.join(' | ');
   const matchesBrand = join(app) === join(brand);
-  const matchesSite = join(app) === join(site);
 
-  if (matchesBrand && matchesSite) {
-    console.log(`  ok    ${key.padEnd(9)} app == brand == website  (${app.length} shapes)`);
+  if (matchesBrand) {
+    console.log(`  ok    ${key.padEnd(9)} app == brand  (${app.length} shapes)`);
     continue;
   }
   failed++;
   console.log(`  DRIFT ${key}`);
   if (!matchesBrand) console.log(`    app  : ${join(app)}\n    brand: ${join(brand)}`);
-  if (!matchesSite) console.log(`    app  : ${join(app)}\n    web  : ${join(site)}`);
 }
 
 if (failed) {
   console.error(`\n${failed} mark(s) out of sync. See brand/icons/_family-rules.md.`);
   process.exit(1);
 }
-console.log('\nAll three sources agree.');
+console.log('\nApp and brand icons agree.');
