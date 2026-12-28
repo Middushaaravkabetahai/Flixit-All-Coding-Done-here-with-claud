@@ -5,6 +5,7 @@ outfit built from clothes you already own, and check prices before you buy
 anything new.
 
 **What the app actually does: [`FEATURES.md`](FEATURES.md).**
+**Deploying the edge functions: [`DEPLOY.md`](DEPLOY.md).**
 
 **To see what it looks like without running it, open
 [`preview/flixit-screens.png`](preview/flixit-screens.png)** — every screen on

@@ -1,19 +1,19 @@
 # Getting Flixit onto the App Store and Google Play
 
-Written 11 Oct 2026, revised 22 Dec. Launch date is **31 December 2026**,
+Written 11 Oct 2026, revised 28 Dec. Launch date is **1 January 2027**,
 and likely to move again. Work top to bottom — later steps are blocked by earlier
 ones. **S/M** = Shaarav or Maahit can do it. **Parent** = legally cannot be
 done by a 16-year-old.
 
 ---
 
-## Where this actually stands (22 Dec)
+## Where this actually stands (28 Dec)
 
 Nothing is submitted. The Apple Developer account is not open, the two edge
 functions are not deployed, and there is no demo account or screenshot set. The
-site says 31 December because a date has to say something, not because that
+site says 1 January because a date has to say something, not because that
 date is safe: Apple review alone is 24-48 hours **after** an account exists and
-a build is uploaded. Treat 31 Dec as a placeholder until the account is open.
+a build is uploaded. Treat 1 Jan as a placeholder until the account is open.
 
 ## Read this before anything else
 
@@ -32,7 +32,7 @@ same as with Awin. Nothing below starts until that is done.
 **Android needs a long run-up.** A personal Play account created after
 13 Nov 2023 cannot publish to production until a closed test has run with
 **12 testers opted in for 14 continuous days**. The 14 days only begin once the
-closed-test build has cleared Google's review. With a 31 Dec target there is
+closed-test build has cleared Google's review. With a 1 Jan target there is
 room for this, but only if the Play account and the closed test are started by
 **early December** — the 14-day clock plus review does not compress.
 
@@ -42,7 +42,7 @@ takes days to weeks to issue. Decide this in the next day or two — it is the
 difference between Android on launch day and Android in January.
 
 **iOS has no equivalent rule.** App Review is usually 24–48 hours, so iOS can
-comfortably make 31 Dec **only once the Apple account exists** — see the
+comfortably make 1 Jan **only once the Apple account exists** — see the
 warning below. The plan is iOS first, with Android following as soon as its
 testing period clears.
 
@@ -61,12 +61,8 @@ testing period clears.
 
 ## 2. Make the app actually work — do while accounts are pending
 
-- [ ] **S/M** — deploy the edge functions and set the key:
-      ```
-      supabase functions deploy identify-clothing-items
-      supabase functions deploy delete-account
-      supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
-      ```
+- [ ] **S/M** — deploy the two edge functions. **Exact commands in
+      [`DEPLOY.md`](DEPLOY.md)** — ten minutes, once.
       **Not optional.** Until this is done, both scan flows and account
       deletion show an error, and a reviewer will tap Scan.
 - [ ] **S/M** — create the **review demo account** and put 10–15 real clothes
@@ -138,7 +134,7 @@ It needs the parent's Apple ID at that point.
 
 | | |
 |---|---|
-| iOS submitted | nothing is submitted as of 22 Dec; 31 Dec needs the Apple account open now |
+| iOS submitted | nothing is submitted as of 22 Dec; 1 Jan needs the Apple account open now |
 | Android closed test live | a few days after the Play account exists |
 | Android production | mid-to-late January: the 12-tester clock has not started |
 
