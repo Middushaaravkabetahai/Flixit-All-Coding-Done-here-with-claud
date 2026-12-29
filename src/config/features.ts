@@ -1,21 +1,19 @@
 /**
- * Feature flags for what ships in v1.
- *
- * These exist for one reason: App Store Review Guideline 2.1 rejects apps
- * containing placeholder or demo content, and separately, showing invented
- * prices next to real retailer names (Nike, Zara, ASOS, H&M) is its own
- * problem regardless of Apple. See src/data/mockDeals.ts.
- *
- * Nothing is deleted. The FYP and Flixnder screens are finished and working —
- * swipe persistence and preference re-ranking both run end to end. They are
- * only hidden, because the deal catalog behind them is fake and we can't fix
- * that by writing code: it needs affiliate API approval (ShopStyle, Rakuten,
- * Amazon Associates), which is somebody else's queue and not on our schedule.
- *
- * TO TURN THEM BACK ON, once real affiliate listings are wired up:
- *   1. Replace MOCK_DEALS in src/data/mockDeals.ts with live listings.
- *   2. Flip SHOW_DEAL_FEEDS to true here.
- * That's the whole change — the screens, tabs and routing come back on their own.
+ * What ships in v1. Anything here that is false is out of the tab bar and
+ * redirects to Today; the screens themselves stay in the code.
  */
 
-export const SHOW_DEAL_FEEDS = false;
+/**
+ * The FYP: clothes from different stores, and real prices in the Scan tab.
+ * Turn on once find-deals is deployed with a SERPAPI_KEY; without one it can
+ * only show an error. Before shipping it, add the search provider to the privacy
+ * policy and retake the store age-rating questions.
+ */
+export const SHOW_SHOP_FEED = false;
+
+/**
+ * Flixnder still swipes through five made-up items (src/data/mockDeals.ts).
+ * Leave off until it uses real listings: app review rejects placeholder content,
+ * and the items carry real store names next to invented prices.
+ */
+export const SHOW_FLIXNDER = false;

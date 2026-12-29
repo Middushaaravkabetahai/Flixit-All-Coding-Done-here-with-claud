@@ -96,3 +96,13 @@ create policy "Users can view their own swipes"
 create policy "Users can insert their own swipes"
   on public.swipes for insert
   with check (auth.uid() = user_id);
+
+-- Saved price lookups for the find-deals function. Row level security is on with
+-- no policies, so only the function (service role) can read or write it.
+create table if not exists public.deal_searches (
+  search text primary key,
+  listings jsonb not null,
+  fetched_at timestamptz not null default now()
+);
+
+alter table public.deal_searches enable row level security;

@@ -9,8 +9,8 @@ import {
   Text,
   View,
 } from 'react-native';
-import { SHOW_DEAL_FEEDS } from '../../src/config/features';
-import { getMockOnlinePrices } from '../../src/data/mockPriceMatch';
+import { PriceList } from '../../src/components/PriceList';
+import { SHOW_SHOP_FEED } from '../../src/config/features';
 import { isLocalPricingAvailable } from '../../src/lib/localPricing';
 import { openExternal, shoppingSearchUrl } from '../../src/lib/openExternal';
 import { type DetectedItem, identifySingleItem } from '../../src/lib/scan';
@@ -81,11 +81,6 @@ export default function ScanPriceMatch() {
     );
   }
 
-  // Until affiliate listings are live we don't invent prices or retailer names.
-  // A real shopping search for what the scan actually identified is honest and
-  // still useful — see src/config/features.ts.
-  const online = item && SHOW_DEAL_FEEDS ? getMockOnlinePrices(item.description) : [];
-
   // The description usually already names the colour and garment, so only the
   // brand is worth adding — and only when it isn't in there already.
   const searchQuery = (() => {
@@ -118,11 +113,12 @@ export default function ScanPriceMatch() {
           </Text>
 
           <Text style={styles.sectionLabel}>Online</Text>
-          {!SHOW_DEAL_FEEDS && (
+          {SHOW_SHOP_FEED ? (
+            <PriceList search={searchQuery} />
+          ) : (
             <>
               <Text style={styles.helper}>
-                Search the web for this item and compare what it's going for. Side-by-side
-                retailer pricing lands inside Flixit once our retailer integration is live.
+                Search the web for this item and compare what it's going for.
               </Text>
               <Pressable
                 style={styles.photoButton}
@@ -132,20 +128,6 @@ export default function ScanPriceMatch() {
               </Pressable>
             </>
           )}
-          {online.map((option) => (
-            <Pressable
-              key={option.retailer}
-              style={styles.priceRow}
-              onPress={() =>
-                openExternal(
-                  shoppingSearchUrl(`${option.retailer} ${item.description}`)
-                )
-              }
-            >
-              <Text style={styles.priceRowLabel}>{option.retailer}</Text>
-              <Text style={styles.priceRowPrice}>${option.price.toFixed(2)}</Text>
-            </Pressable>
-          ))}
 
           <Text style={styles.sectionLabel}>Nearby stores</Text>
           {isLocalPricingAvailable ? null : (
@@ -209,18 +191,6 @@ const styles = StyleSheet.create({
   },
   comingSoonTitle: { fontWeight: '700', fontSize: 15 },
   comingSoonBody: { color: '#666', fontSize: 13.5, lineHeight: 19 },
-  placeholderNote: { color: '#999', fontSize: 12, marginTop: -4, marginBottom: 4 },
-  priceRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#f5f5f5',
-    borderRadius: 10,
-    padding: 14,
-  },
-  priceRowLabel: { fontSize: 16, fontWeight: '600' },
-  priceRowDistance: { fontSize: 12, color: '#666', marginTop: 2 },
-  priceRowPrice: { fontSize: 16, fontWeight: '700' },
   scanAgainButton: {
     borderWidth: 1,
     borderColor: '#111',

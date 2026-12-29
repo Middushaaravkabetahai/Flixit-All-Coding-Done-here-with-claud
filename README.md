@@ -56,10 +56,13 @@ Five tabs, each backed by real data:
 
 Auth is email/password with password reset, and profile setup on first login.
 
-## Built but hidden in v1
+## Built but off in v1
 
-**Flixnder** (swipe on clothes) and the **Style FYP** (a feed ranked by your
-swipes) both work end to end, but the catalog behind them is placeholder data.
-They are switched off by `SHOW_DEAL_FEEDS = false` in `src/config/features.ts`
-until a real affiliate feed exists. Flip that one constant to bring them back.
+Both switches are in `src/config/features.ts`.
 
+- **FYP** (`SHOW_SHOP_FEED`): an endless feed of clothes from different stores,
+  with prices compared lowest first. The same switch puts real prices in Scan.
+  To turn it on: run the end of `supabase/schema.sql`, set a SerpApi key with
+  `supabase secrets set SERPAPI_KEY=...`, run
+  `supabase functions deploy find-deals`, then set the switch to `true`.
+- **Flixnder** (`SHOW_FLIXNDER`): swipe on clothes. Still uses made-up items.
