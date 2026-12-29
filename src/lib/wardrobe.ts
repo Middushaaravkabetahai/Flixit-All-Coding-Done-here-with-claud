@@ -10,6 +10,7 @@ export type WardrobeItem = {
   category: string;
   color: string | null;
   brand: string | null;
+  occasions: string[];
   created_at: string;
 };
 
@@ -19,6 +20,7 @@ export type NewWardrobeItem = {
   category: string;
   color?: string;
   brand?: string;
+  occasions?: string[];
 };
 
 export async function uploadWardrobeItem({
@@ -27,6 +29,7 @@ export async function uploadWardrobeItem({
   category,
   color,
   brand,
+  occasions,
 }: NewWardrobeItem): Promise<WardrobeItem> {
   const { extension, mimeType } = imageTypeFor(localImageUri);
   const fileName = `${Date.now()}.${extension}`;
@@ -52,6 +55,7 @@ export async function uploadWardrobeItem({
       category,
       color: color ?? null,
       brand: brand ?? null,
+      occasions: occasions ?? [],
     })
     .select()
     .single();
@@ -63,11 +67,24 @@ export async function uploadWardrobeItem({
 export async function listWardrobeItems(userId: string): Promise<WardrobeItem[]> {
   const { data, error } = await supabase
     .from('wardrobe_items')
-    .select('id, image_path, category, color, brand, created_at')
+    .select('id, image_path, category, color, brand, occasions, created_at')
     .eq('user_id', userId)
     .order('created_at', { ascending: false });
   if (error) throw error;
   return data;
+}
+
+export async function updateWardrobeItem(
+  userId: string,
+  id: string,
+  changes: Pick<WardrobeItem, 'category' | 'color' | 'brand' | 'occasions'>
+): Promise<void> {
+  const { error } = await supabase
+    .from('wardrobe_items')
+    .update(changes)
+    .eq('id', id)
+    .eq('user_id', userId);
+  if (error) throw error;
 }
 
 // Deletes the wardrobe row, and the underlying storage photo too — unless

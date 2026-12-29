@@ -12,14 +12,17 @@ create table if not exists public.profiles (
 
 alter table public.profiles enable row level security;
 
+drop policy if exists "Users can view their own profile" on public.profiles;
 create policy "Users can view their own profile"
   on public.profiles for select
   using (auth.uid() = id);
 
+drop policy if exists "Users can insert their own profile" on public.profiles;
 create policy "Users can insert their own profile"
   on public.profiles for insert
   with check (auth.uid() = id);
 
+drop policy if exists "Users can update their own profile" on public.profiles;
 create policy "Users can update their own profile"
   on public.profiles for update
   using (auth.uid() = id);
@@ -34,16 +37,30 @@ create table if not exists public.wardrobe_items (
   created_at timestamptz not null default now()
 );
 
+-- Where the owner would wear it, e.g. {School,Wedding}. Projects set up
+-- before this column existed pick it up on a re-run.
+alter table public.wardrobe_items
+  add column if not exists occasions text[] not null default '{}';
+
 alter table public.wardrobe_items enable row level security;
 
+drop policy if exists "Users can update their own wardrobe items" on public.wardrobe_items;
+create policy "Users can update their own wardrobe items"
+  on public.wardrobe_items for update
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+drop policy if exists "Users can view their own wardrobe items" on public.wardrobe_items;
 create policy "Users can view their own wardrobe items"
   on public.wardrobe_items for select
   using (auth.uid() = user_id);
 
+drop policy if exists "Users can insert their own wardrobe items" on public.wardrobe_items;
 create policy "Users can insert their own wardrobe items"
   on public.wardrobe_items for insert
   with check (auth.uid() = user_id);
 
+drop policy if exists "Users can delete their own wardrobe items" on public.wardrobe_items;
 create policy "Users can delete their own wardrobe items"
   on public.wardrobe_items for delete
   using (auth.uid() = user_id);
@@ -54,6 +71,7 @@ insert into storage.buckets (id, name, public)
 values ('wardrobe-photos', 'wardrobe-photos', false)
 on conflict (id) do nothing;
 
+drop policy if exists "Users can upload to their own folder" on storage.objects;
 create policy "Users can upload to their own folder"
   on storage.objects for insert
   with check (
@@ -61,6 +79,7 @@ create policy "Users can upload to their own folder"
     and (storage.foldername(name))[1] = auth.uid()::text
   );
 
+drop policy if exists "Users can view their own wardrobe photos" on storage.objects;
 create policy "Users can view their own wardrobe photos"
   on storage.objects for select
   using (
@@ -68,6 +87,7 @@ create policy "Users can view their own wardrobe photos"
     and (storage.foldername(name))[1] = auth.uid()::text
   );
 
+drop policy if exists "Users can delete their own wardrobe photos" on storage.objects;
 create policy "Users can delete their own wardrobe photos"
   on storage.objects for delete
   using (
@@ -89,10 +109,12 @@ create table if not exists public.swipes (
 
 alter table public.swipes enable row level security;
 
+drop policy if exists "Users can view their own swipes" on public.swipes;
 create policy "Users can view their own swipes"
   on public.swipes for select
   using (auth.uid() = user_id);
 
+drop policy if exists "Users can insert their own swipes" on public.swipes;
 create policy "Users can insert their own swipes"
   on public.swipes for insert
   with check (auth.uid() = user_id);
