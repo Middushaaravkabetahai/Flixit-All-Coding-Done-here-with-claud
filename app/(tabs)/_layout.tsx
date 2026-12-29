@@ -9,7 +9,7 @@ import {
   ProfileIcon,
   WardrobeIcon,
 } from '../../src/components/icons';
-import { SHOW_DEAL_FEEDS } from '../../src/config/features';
+import { SHOW_FLIXNDER, SHOW_SHOP_FEED } from '../../src/config/features';
 import { weeklyColor } from '../../src/lib/weeklyColor';
 
 // Ink for the active tab, muted warm grey for the rest — the brand neutrals,
@@ -34,11 +34,7 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
       }}
     >
-      {/* FYP and Flixnder are finished but hidden for v1 — the deal catalog
-          behind them is placeholder data, which Apple rejects under guideline
-          2.1. `href: null` keeps the routes registered and drops them from the
-          tab bar, so flipping SHOW_DEAL_FEEDS back on needs no other change.
-          See src/config/features.ts. */}
+      {/* `href: null` keeps a route registered but out of the tab bar. */}
       {/* The landing screen: today's outfits as album covers. First in the
           bar and the default route inside (tabs), so this is what opening the
           app shows. */}
@@ -55,7 +51,7 @@ export default function TabsLayout() {
         options={{
           title: 'FYP',
           tabBarIcon: ({ color }) => <FypIcon color={color} />,
-          href: SHOW_DEAL_FEEDS ? undefined : null,
+          href: SHOW_SHOP_FEED ? undefined : null,
         }}
       />
       <Tabs.Screen
@@ -63,7 +59,7 @@ export default function TabsLayout() {
         options={{
           title: 'Flixnder',
           tabBarIcon: ({ color }) => <FlixnderIcon color={color} />,
-          href: SHOW_DEAL_FEEDS ? undefined : null,
+          href: SHOW_FLIXNDER ? undefined : null,
         }}
       />
       <Tabs.Screen

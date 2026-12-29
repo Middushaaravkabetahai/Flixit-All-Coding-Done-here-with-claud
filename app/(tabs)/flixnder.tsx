@@ -8,15 +8,15 @@ import {
   View,
 } from 'react-native';
 import { SwipeCard } from '../../src/components/SwipeCard';
-import { SHOW_DEAL_FEEDS } from '../../src/config/features';
+import { SHOW_FLIXNDER } from '../../src/config/features';
 import { useAuth } from '../../src/contexts/AuthContext';
 import { MOCK_DEALS, type Deal } from '../../src/data/mockDeals';
 import { recordSwipe } from '../../src/lib/swipes';
 import { openExternal, shoppingSearchUrl } from '../../src/lib/openExternal';
 
 export default function FlixnderRoute() {
-  // Hidden for v1 alongside the FYP — see src/config/features.ts.
-  if (!SHOW_DEAL_FEEDS) return <Redirect href="/" />;
+  // Hidden for v1, see src/config/features.ts.
+  if (!SHOW_FLIXNDER) return <Redirect href="/" />;
   return <Flixnder />;
 }
 

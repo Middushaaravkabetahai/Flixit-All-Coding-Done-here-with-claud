@@ -81,21 +81,13 @@ sideways through, with the pieces listed underneath like a track listing.
 
 ---
 
-## Built, working, switched off for v1
+## Built, switched off for v1
 
-Both of these work end to end. They are hidden because the catalogue behind
-them is five invented products with real brand names and made-up prices, which
-Apple rejects under guideline 2.1.
-
-| Feature | What it does |
-|---|---|
-| **Flixnder** | Swipe left/right on clothes. Swipes persist and train a preference profile. |
-| **Style FYP** | A feed that re-ranks by the categories you swipe right on. |
-
-One line switches both back on: `SHOW_DEAL_FEEDS` in `src/config/features.ts`.
-The routes stay registered either way, so nothing else changes. Flipping it
-needs real listings in `src/data/mockDeals.ts` first, which needs an approved
-affiliate account.
+- **Style FYP**: scroll clothes from different stores, search or filter by type,
+  and tap one to see what other stores charge, lowest first. Ordered around your
+  styles and what you swipe right on. Needs a price-search key to go live.
+- **Flixnder**: swipe left or right on clothes; your swipes shape the FYP. Still
+  uses made-up items.
 
 ---
 
@@ -107,8 +99,9 @@ affiliate account.
   cannot read another's wardrobe.
 - **Claude Haiku 4.5** does the vision. It runs inside a Supabase edge
   function, never in the app, so the API key never ships to a phone.
-- Two edge functions: `identify-clothing-items` and `delete-account`.
-- **19 tests**, all passing. No test framework and no build step — node runs
+- Three edge functions: `identify-clothing-items`, `delete-account` and
+  `find-deals`.
+- **25 tests**, all passing. No test framework and no build step — node runs
   the TypeScript directly, so `npm test` works on a clean clone.
 - `npm run check` is typecheck + tests + an icon drift check.
 - `npm run bundle:check` bundles both platforms, which is the fastest way to
