@@ -9,10 +9,14 @@
 // Supabase keys and isn't set by default, so this function 500s with a
 // clear message until it's configured).
 
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
 const ANTHROPIC_API_KEY = Deno.env.get('ANTHROPIC_API_KEY');
 const MODEL = Deno.env.get('CLAUDE_MODEL') ?? 'claude-haiku-4-5-20251001';
 
 const CATEGORIES = ['Top', 'Bottom', 'Outerwear', 'Shoes', 'Accessory'];
+// Same list as src/lib/occasions.ts.
+const OCCASIONS = ['Everyday', 'School', 'Going out', 'Sport', 'Wedding'];
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -26,6 +30,7 @@ type DetectedItem = {
   color: string | null;
   brand: string | null;
   description: string;
+  occasions: string[];
 };
 
 function jsonResponse(body: unknown, status = 200) {
@@ -40,20 +45,21 @@ function promptFor(mode: Mode) {
 nothing on them, etc. "category" must be exactly one of: ${CATEGORIES.join(', ')}
 (pick the closest match). "color" and "brand" are null if not confidently
 visible/legible. "description" is a short human-readable label, e.g.
-"Navy crewneck sweater".`;
+"Navy crewneck sweater". "occasions" lists every place it suits, from: ${OCCASIONS.join(', ')}.
+Only include Wedding for dressy pieces a wedding guest would wear.`;
 
   if (mode === 'closet') {
     return `You're looking at a photo of someone's closet or a rack of clothes.
 Identify each distinct clothing item you can see. ${shared}
 Respond with ONLY a JSON array (no markdown fences, no commentary), e.g.:
-[{"category":"Top","color":"Navy","brand":null,"description":"Navy crewneck sweater"}]
+[{"category":"Top","color":"Navy","brand":null,"description":"Navy crewneck sweater","occasions":["Everyday","School"]}]
 If you can't confidently identify any items, respond with [].`;
   }
 
   return `You're looking at a photo of a single clothing item, likely taken in a
 store. Identify it. ${shared}
 Respond with ONLY a single JSON object (no markdown fences, no commentary), e.g.:
-{"category":"Shoes","color":"White","brand":"Nike","description":"White leather sneakers"}
+{"category":"Shoes","color":"White","brand":"Nike","description":"White leather sneakers","occasions":["Everyday","School"]}
 If you can't confidently identify an item, respond with null.`;
 }
 
@@ -70,6 +76,13 @@ Deno.serve(async (req) => {
       500
     );
   }
+
+  // Signed-in users only: the app's public key alone must not spend API credit.
+  const caller = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } },
+  });
+  const { data: auth } = await caller.auth.getUser();
+  if (!auth?.user) return jsonResponse({ error: 'Sign in to scan.' }, 401);
 
   let body: { image?: string; mediaType?: string; mode?: Mode };
   try {
@@ -91,7 +104,7 @@ Deno.serve(async (req) => {
       },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 1024,
+        max_tokens: 2048,
         messages: [
           {
             role: 'user',

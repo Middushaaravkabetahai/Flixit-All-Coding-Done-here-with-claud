@@ -12,6 +12,7 @@ export type DetectedItem = {
   color: string | null;
   brand: string | null;
   description: string;
+  occasions?: string[];
 };
 
 async function toBase64(localImageUri: string): Promise<string> {

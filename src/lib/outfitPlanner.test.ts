@@ -25,6 +25,7 @@ const mk = (id: string, category: string): WardrobeItem => ({
   image_path: '',
   color: null,
   brand: null,
+  occasions: [],
   created_at: '',
 });
 

@@ -13,7 +13,9 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Chips } from '../src/components/Chips';
 import { useAuth } from '../src/contexts/AuthContext';
+import { OCCASIONS } from '../src/lib/occasions';
 import { type DetectedItem, identifyClosetItems } from '../src/lib/scan';
 import { uploadWardrobeItem } from '../src/lib/wardrobe';
 
@@ -87,6 +89,7 @@ export default function ScanCloset() {
           category: CATEGORIES.includes(item.category) ? item.category : 'Top',
           color: item.color ?? undefined,
           brand: item.brand ?? undefined,
+          occasions: item.occasions?.filter((o) => (OCCASIONS as readonly string[]).includes(o)),
         });
       }
       router.back();
@@ -149,21 +152,11 @@ export default function ScanCloset() {
                   />
                 </View>
 
-                <View style={styles.chipRow}>
-                  {CATEGORIES.map((c) => (
-                    <Pressable
-                      key={c}
-                      onPress={() => updateItem(index, { category: c })}
-                      style={[styles.chip, item.category === c && styles.chipSelected]}
-                    >
-                      <Text
-                        style={[styles.chipText, item.category === c && styles.chipTextSelected]}
-                      >
-                        {c}
-                      </Text>
-                    </Pressable>
-                  ))}
-                </View>
+                <Chips
+                  options={CATEGORIES}
+                  isOn={(c) => item.category === c}
+                  onPress={(c) => updateItem(index, { category: c })}
+                />
 
                 <View style={styles.row}>
                   <TextInput
@@ -179,6 +172,19 @@ export default function ScanCloset() {
                     onChangeText={(text) => updateItem(index, { brand: text || null })}
                   />
                 </View>
+
+                <Text style={styles.wearTo}>Wear it to</Text>
+                <Chips
+                  options={OCCASIONS}
+                  isOn={(o) => Boolean(item.occasions?.includes(o))}
+                  onPress={(o) =>
+                    updateItem(index, {
+                      occasions: item.occasions?.includes(o)
+                        ? item.occasions.filter((x) => x !== o)
+                        : [...(item.occasions ?? []), o],
+                    })
+                  }
+                />
               </View>
             ))}
 
@@ -248,18 +254,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   itemDescription: { fontWeight: '600', flex: 1, marginRight: 8 },
-  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: {
-    borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 20,
-    paddingVertical: 6,
-    paddingHorizontal: 14,
-    backgroundColor: '#fff',
-  },
-  chipSelected: { backgroundColor: '#111', borderColor: '#111' },
-  chipText: { color: '#111', fontSize: 13 },
-  chipTextSelected: { color: '#fff' },
+  wearTo: { fontWeight: '600', fontSize: 13 },
   row: { flexDirection: 'row', gap: 8 },
   input: {
     borderWidth: 1,

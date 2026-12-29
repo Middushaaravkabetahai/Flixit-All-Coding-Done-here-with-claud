@@ -9,7 +9,17 @@ import {
   Text,
   View,
 } from 'react-native';
+import { Chips } from '../../src/components/Chips';
 import { useAuth } from '../../src/contexts/AuthContext';
+import {
+  BUDGETS,
+  budgetSearch,
+  itemsFor,
+  missingPieces,
+  OCCASIONS,
+  type Occasion,
+} from '../../src/lib/occasions';
+import { openExternal, shoppingSearchUrl } from '../../src/lib/openExternal';
 import {
   buildOutfit,
   dailySeed,
@@ -25,6 +35,8 @@ import {
   listWardrobeItems,
   type WardrobeItem,
 } from '../../src/lib/wardrobe';
+
+const FIND: Record<string, string> = { Top: 'a top', Bottom: 'a bottom', Shoes: 'shoes' };
 
 export default function Planner() {
   const { session } = useAuth();
@@ -42,6 +54,12 @@ export default function Planner() {
   // "Today's Fit", so it only changes when the day changes, when the closet
   // changes, or when you ask for a new one.
   const builtFrom = useRef<string | null>(null);
+
+  const [occasion, setOccasion] = useState<Occasion | null>(null);
+  const [budget, setBudget] = useState<number>(50);
+  // The day's outfit, to go back to when an occasion is switched off.
+  const todaysFit = useRef<Outfit>({});
+  const lastTap = useRef(tap);
 
   const loadImages = async (target: Outfit) => {
     const urls = await Promise.all(
@@ -64,15 +82,22 @@ export default function Planner() {
       const seed = dailySeed(session.user.id);
       const picked = ids && day === String(seed) ? ids : '';
       const signature = `${seed}:${picked}:${picked && tap}:${data
-        .map((item) => item.id)
+        .map((item) => `${item.id}${item.occasions}`)
         .sort()
         .join(',')}`;
       if (builtFrom.current === signature) return;
       builtFrom.current = signature;
 
       const chosen = outfitFromIds(data, picked.split(','));
-      const nextOutfit =
+      todaysFit.current =
         outfitItems(chosen).length > 0 ? chosen : buildOutfit(data, { seed });
+      // A cover just picked on Today wins over an occasion chosen earlier.
+      const keep = lastTap.current === tap ? occasion : null;
+      lastTap.current = tap;
+      setOccasion(keep);
+      const nextOutfit = keep
+        ? buildOutfit(itemsFor(data, keep), { seed })
+        : todaysFit.current;
       setOutfit(nextOutfit);
       await loadImages(nextOutfit);
     } catch (e) {
@@ -80,7 +105,7 @@ export default function Planner() {
     } finally {
       setLoading(false);
     }
-  }, [session, ids, day, tap]);
+  }, [session, ids, day, tap, occasion]);
 
   useFocusEffect(
     useCallback(() => {
@@ -88,13 +113,28 @@ export default function Planner() {
     }, [load])
   );
 
-  const switchItUp = async () => {
-    // `avoid` is what stops a re-roll dealing the identical outfit back. Every
-    // slot with more than one item in it is guaranteed to change.
-    const nextOutfit = buildOutfit(items, { avoid: outfit });
+  const pickOccasion = async (next: Occasion) => {
+    if (!session) return;
+    const chosen = next === occasion ? null : next;
+    setOccasion(chosen);
+    const nextOutfit = chosen
+      ? buildOutfit(itemsFor(items, chosen), { seed: dailySeed(session.user.id) })
+      : todaysFit.current;
     setOutfit(nextOutfit);
     await loadImages(nextOutfit);
   };
+
+  const switchItUp = async () => {
+    // `avoid` is what stops a re-roll dealing the identical outfit back. Every
+    // slot with more than one item in it is guaranteed to change.
+    const nextOutfit = buildOutfit(pool, { avoid: outfit });
+    if (!occasion) todaysFit.current = nextOutfit;
+    setOutfit(nextOutfit);
+    await loadImages(nextOutfit);
+  };
+
+  const pool = itemsFor(items, occasion);
+  const missing = missingPieces(outfit);
 
   if (loading) {
     return (
@@ -117,6 +157,16 @@ export default function Planner() {
         </Text>
       ) : (
         <>
+          <Text style={styles.ask}>What's it for?</Text>
+          <Chips options={OCCASIONS} isOn={(o) => o === occasion} onPress={pickOccasion} />
+
+          {pool.length === 0 && (
+            <Text style={styles.hint}>
+              Nothing in your closet is marked for this yet. Tap a piece in the
+              Closet tab to say where you'd wear it.
+            </Text>
+          )}
+
           <View style={styles.slots}>
             {OUTFIT_SLOTS.map((slot) => {
               const item = outfit[slot];
@@ -147,15 +197,40 @@ export default function Planner() {
 
           {/* With one item per category there is nothing to swap to, so the
               button is replaced rather than left there doing nothing. */}
-          {reRollableSlots(items) > 0 ? (
+          {reRollableSlots(pool) > 0 && (
             <Pressable style={styles.switchButton} onPress={switchItUp}>
               <Text style={styles.switchButtonText}>Switch it up</Text>
             </Pressable>
-          ) : (
+          )}
+          {!occasion && reRollableSlots(items) === 0 && (
             <Text style={styles.hint}>
               Add a second top, bottom or pair of shoes and you can switch this
               outfit up.
             </Text>
+          )}
+
+          {occasion && (
+            <View style={styles.shop}>
+              <Text style={styles.shopTitle}>Need something for it?</Text>
+              <Chips
+                options={BUDGETS.map((b) => `Under $${b}`)}
+                isOn={(label) => label === `Under $${budget}`}
+                onPress={(label) => setBudget(Number(label.replace(/\D/g, '')))}
+              />
+              {(missing.length > 0 && missing.length < 3 ? missing : [undefined]).map((piece) => (
+                <Pressable
+                  key={piece ?? 'outfit'}
+                  style={styles.shopButton}
+                  onPress={() =>
+                    openExternal(shoppingSearchUrl(budgetSearch(occasion, budget, piece)))
+                  }
+                >
+                  <Text style={styles.shopButtonText}>
+                    {piece ? `Find ${FIND[piece]}` : 'Find an outfit'}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
           )}
         </>
       )}
@@ -169,7 +244,12 @@ const styles = StyleSheet.create({
   title: { fontSize: 24, fontWeight: '700', marginBottom: 12 },
   empty: { textAlign: 'center', color: '#666', marginTop: 48, paddingHorizontal: 24 },
   error: { color: '#d33', textAlign: 'center', marginBottom: 12 },
-  slots: { gap: 12 },
+  ask: { fontWeight: '600', marginBottom: 8 },
+  shop: { marginTop: 24, gap: 10, borderTopWidth: 1, borderTopColor: '#ddd', paddingTop: 18 },
+  shopTitle: { fontSize: 16, fontWeight: '700' },
+  shopButton: { borderWidth: 1, borderColor: '#111', borderRadius: 8, padding: 14, alignItems: 'center' },
+  shopButtonText: { color: '#111', fontWeight: '600' },
+  slots: { gap: 12, marginTop: 14 },
   slotCard: {
     flexDirection: 'row',
     alignItems: 'center',

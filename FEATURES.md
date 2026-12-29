@@ -27,6 +27,7 @@ sideways through, with the pieces listed underneath like a track listing.
 
 ### 2. Closet — your wardrobe
 
+- **Tap any item to edit it**: type, color, brand and where you'd wear it.
 - Photograph an item, tag it **category / colour / brand**, save it.
 - Grid of everything you own, each tile deletable.
 - **Scan Closet**: one photo of a rail or a wardrobe, Claude vision picks out
@@ -36,6 +37,10 @@ sideways through, with the pieces listed underneath like a track listing.
 
 ### 3. Planner — today's outfit
 
+- **What's it for?** Everyday, school, going out, sport or a wedding. Uses only
+  clothes marked for that occasion.
+- **Shop under a budget**: opens a shopping search for the missing piece, under
+  $25, $50 or $100.
 - Builds a full outfit from your own clothes: **top, bottom, outerwear, shoes,
   accessory**. Outerwear and accessory are optional since not everyone owns them.
 - Seeded on your user id plus the **local** date, so it is stable all day and
@@ -101,7 +106,7 @@ sideways through, with the pieces listed underneath like a track listing.
   function, never in the app, so the API key never ships to a phone.
 - Three edge functions: `identify-clothing-items`, `delete-account` and
   `find-deals`.
-- **25 tests**, all passing. No test framework and no build step — node runs
+- **28 tests**, all passing. No test framework and no build step — node runs
   the TypeScript directly, so `npm test` works on a clean clone.
 - `npm run check` is typecheck + tests + an icon drift check.
 - `npm run bundle:check` bundles both platforms, which is the fastest way to

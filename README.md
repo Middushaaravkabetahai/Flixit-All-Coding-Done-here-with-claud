@@ -44,7 +44,7 @@ Five tabs, each backed by real data:
 
 - **Today**: the first screen. Outfits from your own clothes as album covers you
   flick through; pick one and it opens in the Planner.
-- **Closet** — photograph a clothing item, tag it (category/color/brand), see
+- **Closet** — photograph a clothing item, tag it (category/color/brand/occasion), see
   your wardrobe as a grid. "Scan Closet" adds several items from one photo via
   Claude vision.
 - **Planner** — builds a daily outfit from your own items, with a "switch it

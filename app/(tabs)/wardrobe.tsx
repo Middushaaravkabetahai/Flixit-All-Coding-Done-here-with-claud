@@ -5,18 +5,23 @@ import {
   ActivityIndicator,
   FlatList,
   Image,
+  KeyboardAvoidingView,
   Modal,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
+import { Chips } from '../../src/components/Chips';
 import { useAuth } from '../../src/contexts/AuthContext';
+import { OCCASIONS } from '../../src/lib/occasions';
 import {
   deleteWardrobeItem,
   getWardrobeImageUrl,
   listWardrobeItems,
+  updateWardrobeItem,
   uploadWardrobeItem,
   type WardrobeItem,
 } from '../../src/lib/wardrobe';
@@ -30,10 +35,13 @@ export default function Wardrobe() {
   const [imageUrls, setImageUrls] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [pendingUri, setPendingUri] = useState<string | null>(null);
+  // The add form, or the edit form when `editing` is set.
+  const [formUri, setFormUri] = useState<string | null>(null);
+  const [editing, setEditing] = useState<WardrobeItem | null>(null);
   const [category, setCategory] = useState(CATEGORIES[0]);
   const [color, setColor] = useState('');
   const [brand, setBrand] = useState('');
+  const [occasions, setOccasions] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pendingDelete, setPendingDelete] = useState<WardrobeItem | null>(null);
@@ -67,6 +75,16 @@ export default function Wardrobe() {
     }, [load])
   );
 
+  const openForm = (uri: string, item: WardrobeItem | null) => {
+    setError(null);
+    setEditing(item);
+    setCategory(item?.category ?? CATEGORIES[0]);
+    setColor(item?.color ?? '');
+    setBrand(item?.brand ?? '');
+    setOccasions(item?.occasions ?? []);
+    setFormUri(uri);
+  };
+
   const pickImage = async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
@@ -78,26 +96,33 @@ export default function Wardrobe() {
       quality: 0.8,
     });
     if (!result.canceled && result.assets[0]) {
-      setPendingUri(result.assets[0].uri);
+      openForm(result.assets[0].uri, null);
     }
   };
 
   const handleSave = async () => {
-    if (!session || !pendingUri) return;
+    if (!session || formUri === null) return;
     setSaving(true);
     setError(null);
     try {
-      await uploadWardrobeItem({
-        userId: session.user.id,
-        localImageUri: pendingUri,
-        category,
-        color: color.trim() || undefined,
-        brand: brand.trim() || undefined,
-      });
-      setPendingUri(null);
-      setColor('');
-      setBrand('');
-      setCategory(CATEGORIES[0]);
+      if (editing) {
+        await updateWardrobeItem(session.user.id, editing.id, {
+          category,
+          color: color.trim() || null,
+          brand: brand.trim() || null,
+          occasions,
+        });
+      } else {
+        await uploadWardrobeItem({
+          userId: session.user.id,
+          localImageUri: formUri,
+          category,
+          color: color.trim() || undefined,
+          brand: brand.trim() || undefined,
+          occasions,
+        });
+      }
+      setFormUri(null);
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Failed to save item');
@@ -157,7 +182,11 @@ export default function Wardrobe() {
           refreshing={refreshing}
           onRefresh={() => load(true)}
           renderItem={({ item }) => (
-            <View style={styles.card}>
+            <Pressable
+              style={styles.card}
+              onPress={() => openForm(imageUrls[item.id] ?? '', item)}
+              accessibilityLabel={`Edit ${item.category}`}
+            >
               <Pressable
                 style={styles.deleteButton}
                 onPress={() => setPendingDelete(item)}
@@ -182,37 +211,45 @@ export default function Wardrobe() {
                   {[item.brand, item.color].filter(Boolean).join(' · ')}
                 </Text>
               )}
-            </View>
+              {item.occasions?.length > 0 && (
+                <Text style={styles.cardMeta} numberOfLines={1}>
+                  {item.occasions.join(', ')}
+                </Text>
+              )}
+            </Pressable>
           )}
         />
       )}
 
-      <Modal visible={pendingUri !== null} animationType="slide" transparent>
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
-            {pendingUri && (
-              <Image source={{ uri: pendingUri }} style={styles.previewImage} />
+      <Modal
+        visible={formUri !== null}
+        animationType="slide"
+        transparent
+        onRequestClose={() => setFormUri(null)}
+      >
+        <KeyboardAvoidingView behavior="padding" style={styles.modalOverlay}>
+          <ScrollView
+            style={styles.formSheet}
+            contentContainerStyle={styles.form}
+            keyboardShouldPersistTaps="handled"
+          >
+            {Boolean(formUri) && (
+              <Image source={{ uri: formUri! }} style={styles.previewImage} />
             )}
 
             <Text style={styles.label}>Category</Text>
-            <View style={styles.chipRow}>
-              {CATEGORIES.map((c) => (
-                <Pressable
-                  key={c}
-                  onPress={() => setCategory(c)}
-                  style={[styles.chip, category === c && styles.chipSelected]}
-                >
-                  <Text
-                    style={[
-                      styles.chipText,
-                      category === c && styles.chipTextSelected,
-                    ]}
-                  >
-                    {c}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
+            <Chips options={CATEGORIES} isOn={(c) => c === category} onPress={setCategory} />
+
+            <Text style={styles.label}>Wear it to</Text>
+            <Chips
+              options={OCCASIONS}
+              isOn={(o) => occasions.includes(o)}
+              onPress={(o) =>
+                setOccasions((prev) =>
+                  prev.includes(o) ? prev.filter((x) => x !== o) : [...prev, o]
+                )
+              }
+            />
 
             <TextInput
               style={styles.input}
@@ -227,10 +264,12 @@ export default function Wardrobe() {
               onChangeText={setBrand}
             />
 
+            {error && <Text style={styles.error}>{error}</Text>}
+
             <View style={styles.modalActions}>
               <Pressable
                 style={[styles.button, styles.cancelButton]}
-                onPress={() => setPendingUri(null)}
+                onPress={() => setFormUri(null)}
                 disabled={saving}
               >
                 <Text style={styles.cancelButtonText}>Cancel</Text>
@@ -243,8 +282,8 @@ export default function Wardrobe() {
                 )}
               </Pressable>
             </View>
-          </View>
-        </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
       </Modal>
 
       <Modal visible={pendingDelete !== null} animationType="fade" transparent>
@@ -354,6 +393,14 @@ const styles = StyleSheet.create({
     padding: 20,
     gap: 10,
   },
+  formSheet: {
+    flexGrow: 0,
+    maxHeight: '88%',
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+  },
+  form: { padding: 20, paddingBottom: 32, gap: 10 },
   previewImage: {
     width: '100%',
     height: 200,
@@ -362,17 +409,6 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   label: { fontWeight: '600', marginTop: 4 },
-  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: {
-    borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 20,
-    paddingVertical: 6,
-    paddingHorizontal: 14,
-  },
-  chipSelected: { backgroundColor: '#111', borderColor: '#111' },
-  chipText: { color: '#111' },
-  chipTextSelected: { color: '#fff' },
   input: {
     borderWidth: 1,
     borderColor: '#ddd',
