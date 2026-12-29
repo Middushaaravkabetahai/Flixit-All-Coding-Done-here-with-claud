@@ -15,11 +15,13 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Chips } from '../src/components/Chips';
 import { useAuth } from '../src/contexts/AuthContext';
-import { OCCASIONS } from '../src/lib/occasions';
+import { OCCASIONS, WEATHER } from '../src/lib/occasions';
 import { type DetectedItem, identifyClosetItems } from '../src/lib/scan';
 import { uploadWardrobeItem } from '../src/lib/wardrobe';
 
 const CATEGORIES = ['Top', 'Bottom', 'Outerwear', 'Shoes', 'Accessory'];
+
+const TAGS: string[] = [...OCCASIONS, ...WEATHER];
 
 type ReviewItem = DetectedItem & { include: boolean };
 
@@ -89,7 +91,7 @@ export default function ScanCloset() {
           category: CATEGORIES.includes(item.category) ? item.category : 'Top',
           color: item.color ?? undefined,
           brand: item.brand ?? undefined,
-          occasions: item.occasions?.filter((o) => (OCCASIONS as readonly string[]).includes(o)),
+          occasions: item.occasions?.filter((o) => TAGS.includes(o)),
         });
       }
       router.back();
@@ -173,9 +175,9 @@ export default function ScanCloset() {
                   />
                 </View>
 
-                <Text style={styles.wearTo}>Wear it to</Text>
+                <Text style={styles.wearTo}>Good for</Text>
                 <Chips
-                  options={OCCASIONS}
+                  options={TAGS}
                   isOn={(o) => Boolean(item.occasions?.includes(o))}
                   onPress={(o) =>
                     updateItem(index, {

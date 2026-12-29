@@ -16,7 +16,7 @@ import {
 } from 'react-native';
 import { Chips } from '../../src/components/Chips';
 import { useAuth } from '../../src/contexts/AuthContext';
-import { OCCASIONS } from '../../src/lib/occasions';
+import { OCCASIONS, WEATHER } from '../../src/lib/occasions';
 import {
   deleteWardrobeItem,
   getWardrobeImageUrl,
@@ -99,6 +99,11 @@ export default function Wardrobe() {
       openForm(result.assets[0].uri, null);
     }
   };
+
+  const toggleOccasion = (tag: string) =>
+    setOccasions((prev) =>
+      prev.includes(tag) ? prev.filter((x) => x !== tag) : [...prev, tag]
+    );
 
   const handleSave = async () => {
     if (!session || formUri === null) return;
@@ -244,11 +249,13 @@ export default function Wardrobe() {
             <Chips
               options={OCCASIONS}
               isOn={(o) => occasions.includes(o)}
-              onPress={(o) =>
-                setOccasions((prev) =>
-                  prev.includes(o) ? prev.filter((x) => x !== o) : [...prev, o]
-                )
-              }
+              onPress={toggleOccasion}
+            />
+            <Text style={styles.label}>Good in</Text>
+            <Chips
+              options={WEATHER}
+              isOn={(w) => occasions.includes(w)}
+              onPress={toggleOccasion}
             />
 
             <TextInput

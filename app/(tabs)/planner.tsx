@@ -17,7 +17,8 @@ import {
   itemsFor,
   missingPieces,
   OCCASIONS,
-  type Occasion,
+  WEATHER,
+  type Preset,
 } from '../../src/lib/occasions';
 import { openExternal, shoppingSearchUrl } from '../../src/lib/openExternal';
 import {
@@ -36,7 +37,15 @@ import {
   type WardrobeItem,
 } from '../../src/lib/wardrobe';
 
-const FIND: Record<string, string> = { Top: 'a top', Bottom: 'a bottom', Shoes: 'shoes' };
+const FIND: Record<string, string> = {
+  Top: 'a top',
+  Bottom: 'a bottom',
+  Outerwear: 'a jacket',
+  Shoes: 'shoes',
+};
+const NO_PRESET: Preset = { occasion: null, weather: null };
+
+const isOn = (preset: Preset) => Boolean(preset.occasion || preset.weather);
 
 export default function Planner() {
   const { session } = useAuth();
@@ -55,9 +64,9 @@ export default function Planner() {
   // changes, or when you ask for a new one.
   const builtFrom = useRef<string | null>(null);
 
-  const [occasion, setOccasion] = useState<Occasion | null>(null);
+  const [preset, setPreset] = useState<Preset>(NO_PRESET);
   const [budget, setBudget] = useState<number>(50);
-  // The day's outfit, to go back to when an occasion is switched off.
+  // The day's outfit, to go back to when the presets are switched off.
   const todaysFit = useRef<Outfit>({});
   const lastTap = useRef(tap);
 
@@ -91,11 +100,11 @@ export default function Planner() {
       const chosen = outfitFromIds(data, picked.split(','));
       todaysFit.current =
         outfitItems(chosen).length > 0 ? chosen : buildOutfit(data, { seed });
-      // A cover just picked on Today wins over an occasion chosen earlier.
-      const keep = lastTap.current === tap ? occasion : null;
+      // A cover just picked on Today wins over a preset chosen earlier.
+      const keep = lastTap.current === tap ? preset : NO_PRESET;
       lastTap.current = tap;
-      setOccasion(keep);
-      const nextOutfit = keep
+      setPreset(keep);
+      const nextOutfit = isOn(keep)
         ? buildOutfit(itemsFor(data, keep), { seed })
         : todaysFit.current;
       setOutfit(nextOutfit);
@@ -105,7 +114,7 @@ export default function Planner() {
     } finally {
       setLoading(false);
     }
-  }, [session, ids, day, tap, occasion]);
+  }, [session, ids, day, tap, preset]);
 
   useFocusEffect(
     useCallback(() => {
@@ -113,28 +122,29 @@ export default function Planner() {
     }, [load])
   );
 
-  const pickOccasion = async (next: Occasion) => {
+  const choose = async (chosen: Preset) => {
     if (!session) return;
-    const chosen = next === occasion ? null : next;
-    setOccasion(chosen);
-    const nextOutfit = chosen
+    setPreset(chosen);
+    const nextOutfit = isOn(chosen)
       ? buildOutfit(itemsFor(items, chosen), { seed: dailySeed(session.user.id) })
       : todaysFit.current;
     setOutfit(nextOutfit);
     await loadImages(nextOutfit);
   };
 
+  const active = isOn(preset);
+  const pool = itemsFor(items, preset);
+  const missing = missingPieces(outfit, preset);
+
   const switchItUp = async () => {
     // `avoid` is what stops a re-roll dealing the identical outfit back. Every
     // slot with more than one item in it is guaranteed to change.
     const nextOutfit = buildOutfit(pool, { avoid: outfit });
-    if (!occasion) todaysFit.current = nextOutfit;
+    if (!active) todaysFit.current = nextOutfit;
     setOutfit(nextOutfit);
     await loadImages(nextOutfit);
   };
 
-  const pool = itemsFor(items, occasion);
-  const missing = missingPieces(outfit);
 
   if (loading) {
     return (
@@ -158,7 +168,17 @@ export default function Planner() {
       ) : (
         <>
           <Text style={styles.ask}>What's it for?</Text>
-          <Chips options={OCCASIONS} isOn={(o) => o === occasion} onPress={pickOccasion} />
+          <Chips
+            options={OCCASIONS}
+            isOn={(o) => o === preset.occasion}
+            onPress={(o) => choose({ ...preset, occasion: o === preset.occasion ? null : o })}
+          />
+          <Text style={[styles.ask, { marginTop: 14 }]}>Bad weather?</Text>
+          <Chips
+            options={WEATHER}
+            isOn={(w) => w === preset.weather}
+            onPress={(w) => choose({ ...preset, weather: w === preset.weather ? null : w })}
+          />
 
           {pool.length === 0 && (
             <Text style={styles.hint}>
@@ -202,14 +222,14 @@ export default function Planner() {
               <Text style={styles.switchButtonText}>Switch it up</Text>
             </Pressable>
           )}
-          {!occasion && reRollableSlots(items) === 0 && (
+          {!active && reRollableSlots(items) === 0 && (
             <Text style={styles.hint}>
               Add a second top, bottom or pair of shoes and you can switch this
               outfit up.
             </Text>
           )}
 
-          {occasion && (
+          {active && (
             <View style={styles.shop}>
               <Text style={styles.shopTitle}>Need something for it?</Text>
               <Chips
@@ -217,12 +237,12 @@ export default function Planner() {
                 isOn={(label) => label === `Under $${budget}`}
                 onPress={(label) => setBudget(Number(label.replace(/\D/g, '')))}
               />
-              {(missing.length > 0 && missing.length < 3 ? missing : [undefined]).map((piece) => (
+              {(missing.length > 0 && outfitItems(outfit).length > 0 ? missing : [undefined]).map((piece) => (
                 <Pressable
                   key={piece ?? 'outfit'}
                   style={styles.shopButton}
                   onPress={() =>
-                    openExternal(shoppingSearchUrl(budgetSearch(occasion, budget, piece)))
+                    openExternal(shoppingSearchUrl(budgetSearch(preset, budget, piece)))
                   }
                 >
                   <Text style={styles.shopButtonText}>

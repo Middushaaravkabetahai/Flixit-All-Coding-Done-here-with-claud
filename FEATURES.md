@@ -37,8 +37,10 @@ sideways through, with the pieces listed underneath like a track listing.
 
 ### 3. Planner — today's outfit
 
-- **What's it for?** Everyday, school, going out, sport or a wedding. Uses only
-  clothes marked for that occasion.
+- **What's it for?** Everyday, school, going out, a dance, a wedding or sport.
+  Uses only clothes marked for that occasion.
+- **Rain or snow** can be added to any of them. The jacket and shoes switch to
+  ones marked for that weather.
 - **Shop under a budget**: opens a shopping search for the missing piece, under
   $25, $50 or $100.
 - Builds a full outfit from your own clothes: **top, bottom, outerwear, shoes,
@@ -106,7 +108,7 @@ sideways through, with the pieces listed underneath like a track listing.
   function, never in the app, so the API key never ships to a phone.
 - Three edge functions: `identify-clothing-items`, `delete-account` and
   `find-deals`.
-- **28 tests**, all passing. No test framework and no build step — node runs
+- **31 tests**, all passing. No test framework and no build step — node runs
   the TypeScript directly, so `npm test` works on a clean clone.
 - `npm run check` is typecheck + tests + an icon drift check.
 - `npm run bundle:check` bundles both platforms, which is the fastest way to
