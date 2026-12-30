@@ -15,8 +15,8 @@ const ANTHROPIC_API_KEY = Deno.env.get('ANTHROPIC_API_KEY');
 const MODEL = Deno.env.get('CLAUDE_MODEL') ?? 'claude-haiku-4-5-20251001';
 
 const CATEGORIES = ['Top', 'Bottom', 'Outerwear', 'Shoes', 'Accessory'];
-// Same list as src/lib/occasions.ts.
-const OCCASIONS = ['Everyday', 'School', 'Going out', 'Sport', 'Wedding'];
+// OCCASIONS and WEATHER from src/lib/occasions.ts.
+const OCCASIONS = ['Everyday', 'School', 'Going out', 'Dance', 'Wedding', 'Sport', 'Rain', 'Snow'];
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -46,7 +46,9 @@ nothing on them, etc. "category" must be exactly one of: ${CATEGORIES.join(', ')
 (pick the closest match). "color" and "brand" are null if not confidently
 visible/legible. "description" is a short human-readable label, e.g.
 "Navy crewneck sweater". "occasions" lists every place it suits, from: ${OCCASIONS.join(', ')}.
-Only include Wedding for dressy pieces a wedding guest would wear.`;
+Dance means a school dance such as prom or homecoming. Only include Dance or
+Wedding for dressy pieces. Only include Rain or Snow for jackets and shoes made
+to keep that weather out.`;
 
   if (mode === 'closet') {
     return `You're looking at a photo of someone's closet or a rack of clothes.
