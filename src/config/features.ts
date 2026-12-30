@@ -10,10 +10,3 @@
  * policy and retake the store age-rating questions.
  */
 export const SHOW_SHOP_FEED = false;
-
-/**
- * Flixnder still swipes through five made-up items (src/data/mockDeals.ts).
- * Leave off until it uses real listings: app review rejects placeholder content,
- * and the items carry real store names next to invented prices.
- */
-export const SHOW_FLIXNDER = false;

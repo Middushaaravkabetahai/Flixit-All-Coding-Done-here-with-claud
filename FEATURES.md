@@ -1,10 +1,10 @@
 # What Flixit does
 
-Read off the code on 28 Dec 2026.
+Read off the code on 30 Dec 2026.
 
 ---
 
-## The five screens that ship
+## The six screens that ship
 
 ### 1. Today — the landing screen
 
@@ -64,7 +64,16 @@ sideways through, with the pieces listed underneath like a track listing.
   inventory from retailers and no data source exists yet, so the app does not
   guess at local prices.
 
-### 5. Profile
+### 5. Flixnder
+
+- 25 kinds of clothes, drawn by us, with no store names or prices.
+- **Swipe right** to like, **left** to pass, or use the buttons.
+- Likes and passes count toward the same type and the same color, so what you're
+  likeliest to like comes up first. Never the same type twice in a row while
+  there's something else left.
+- Swipes are saved to your account. Tap something you liked to see it for sale.
+
+### 6. Profile
 
 - Display name and style tags, both editable.
 - Privacy policy link, sign out.
@@ -93,8 +102,6 @@ sideways through, with the pieces listed underneath like a track listing.
 - **Style FYP**: scroll clothes from different stores, search or filter by type,
   and tap one to see what other stores charge, lowest first. Ordered around your
   styles and what you swipe right on. Needs a price-search key to go live.
-- **Flixnder**: swipe left or right on clothes; your swipes shape the FYP. Still
-  uses made-up items.
 
 ---
 

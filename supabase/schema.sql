@@ -96,8 +96,7 @@ create policy "Users can delete their own wardrobe photos"
   );
 
 -- Phase 2: Flixnder swipes, used to rank the FYP feed.
--- deal_id references the mock deal catalog (src/data/mockDeals.ts) for now;
--- once real affiliate listings replace it, this can point at a products table.
+-- deal_id is the id of a style in src/data/styles.ts.
 create table if not exists public.swipes (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,

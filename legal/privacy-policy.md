@@ -24,7 +24,7 @@ during setup.
 attached to each item — category, colour, and brand.
 
 **Your activity in the app.** Which items you swipe left or right on in
-Flixnder. We use this to reorder your feed.
+Flixnder. We use this to pick what Flixnder shows you next.
 
 We do **not** collect your location, your contacts, your photo library beyond
 the specific images you choose, or any payment information.

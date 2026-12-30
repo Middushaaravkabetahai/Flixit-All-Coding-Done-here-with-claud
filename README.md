@@ -49,6 +49,8 @@ Five tabs, each backed by real data:
   Claude vision.
 - **Planner** — builds a daily outfit from your own items, with a "switch it
   up" re-roll. Rule-based, no AI yet.
+- **Flixnder** — swipe on kinds of clothes; what you like decides what it shows
+  next, and each one you liked opens a shopping search.
 - **Scan** — photograph an item, Claude vision identifies it, then offers a
   real shopping search for it.
 - **Profile** — display name, style tags, privacy policy, sign out, and
@@ -58,11 +60,10 @@ Auth is email/password with password reset, and profile setup on first login.
 
 ## Built but off in v1
 
-Both switches are in `src/config/features.ts`.
+The switch is in `src/config/features.ts`.
 
 - **FYP** (`SHOW_SHOP_FEED`): an endless feed of clothes from different stores,
   with prices compared lowest first. The same switch puts real prices in Scan.
   To turn it on: run the end of `supabase/schema.sql`, set a SerpApi key with
   `supabase secrets set SERPAPI_KEY=...`, run
   `supabase functions deploy find-deals`, then set the switch to `true`.
-- **Flixnder** (`SHOW_FLIXNDER`): swipe on clothes. Still uses made-up items.
