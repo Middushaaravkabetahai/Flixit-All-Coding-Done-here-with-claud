@@ -35,7 +35,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 h1,h2,h3{font-family:var(--display);font-weight:900;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h1{font-size:clamp(58px,8.6vw,124px);line-height:.8}
-h1 span{display:block;text-wrap:nowrap}
+h1 span{display:block}
 h2{font-size:clamp(46px,6.2vw,86px);line-height:.84}
 h3{font-size:clamp(30px,3vw,40px);line-height:.95}
 p{margin:0;max-width:44ch}
@@ -48,8 +48,8 @@ p{margin:0;max-width:44ch}
 nav{position:sticky;top:0;z-index:9;background:var(--ink);color:#fff;padding:0 max(5vw,20px)}
 nav .in{height:60px;display:flex;align-items:center;gap:28px}
 nav a{text-decoration:none;font-weight:600;font-size:15px}
-nav .logo{display:flex;align-items:flex-end;gap:1px;font:600 32px/.8 "Bodoni Moda",Georgia,serif;margin-right:auto}
-nav .logo svg{width:auto;height:33px;margin-bottom:-1px}
+nav .logo{margin-right:auto}
+nav .logo svg{display:block;height:34px}
 nav a:not(.logo):hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 
 .hero{background:var(--yellow);overflow:hidden;position:relative}
@@ -138,8 +138,8 @@ details p{padding:0 0 22px;max-width:58ch}
 
 footer{background:var(--coral);padding:clamp(40px,5vw,72px) max(5vw,20px) 32px}
 footer .in{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:end;justify-content:space-between}
-footer .logo{display:flex;align-items:flex-end;gap:.03em;font:600 clamp(64px,13vw,180px)/.8 "Bodoni Moda",Georgia,serif}
-footer .logo svg{width:auto;height:1em;margin-bottom:-.03em}
+footer .logo{width:min(100%,560px)}
+footer .logo svg{display:block;width:100%}
 footer ul{list-style:none;margin:0;padding:0;font-weight:600;line-height:1.9}
 
 @media(max-width:820px){
@@ -159,7 +159,7 @@ footer ul{list-style:none;margin:0;padding:0;font-weight:600;line-height:1.9}
 <body>
 
 <nav><div class="in">
-  <a class="logo" href="#top" aria-label="Flixit"><svg viewBox="31 17 71 86" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M58 44 V34 A10 10 0 1 0 38 34"/><path d="M58 44 C56 62 50 80 46 96"/><path d="M58 44 C70 42 84 40 96 36"/><path d="M52 70 C61 69 71 67 80 64"/></g></svg>lixit</a>
+  <a class="logo" href="#top" aria-label="Flixit"><svg viewBox="31 17 233 86" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M58 44 V34 A10 10 0 1 0 38 34"/><path d="M58 44 C56 62 50 80 46 96"/><path d="M58 44 C70 42 84 40 96 36"/><path d="M52 70 C61 69 71 67 80 64"/><path d="M118 28 C115 50 108 72 106 87 C105 95 110 97 116 94"/><path d="M138 62 C136 72 132 80 131 88 C130 95 135 97 141 94"/><path d="M160 63 C170 64 172 95 185 95"/><path d="M188 62 C177 68 167 86 156 96"/><path d="M208 62 C206 72 202 80 201 88 C200 95 205 97 211 94"/><path d="M243 38 C240 56 234 74 232 87 C231 95 237 97 245 94"/><path d="M226 63 C237 62 247 60 257 56"/></g><g fill="currentColor"><circle cx="142" cy="43" r="6.4"/><circle cx="212" cy="43" r="6.4"/></g></svg></a>
   <a href="#features">Features</a><a href="#covers">Outfits</a><a href="#shop">Shop</a><a href="#team">Team</a><a class="keep" href="mailto:flixitteam@gmail.com">Contact</a>
 </div></nav>
 
@@ -167,7 +167,7 @@ footer ul{list-style:none;margin:0;padding:0;font-weight:600;line-height:1.9}
   <div class="rail" aria-hidden="true"><img src="clothes/hung-knit.svg" alt="" style="--r:5deg;--d:-0.0s"><img src="clothes/hung-sweater.svg" alt="" style="--r:-3deg;--d:-0.7s"><img src="clothes/hung-chinos.svg" alt="" style="--r:2deg;--d:-1.4s"><img src="clothes/hung-tee.svg" alt="" style="--r:-4deg;--d:-2.1s"><img src="clothes/hung-jacket.svg" alt="" style="--r:3deg;--d:-2.8s"><img src="clothes/hung-jeans.svg" alt="" style="--r:-2deg;--d:-3.5s"><img src="clothes/hung-overshirt.svg" alt="" style="--r:4deg;--d:-4.2s"><img src="clothes/hung-sweater.svg" alt="" style="--r:-4deg;--d:-4.9s"><img src="clothes/hung-tee.svg" alt="" style="--r:3deg;--d:-5.6s"></div>
   <div class="copy"><div class="in">
     <div>
-      <h1><span>Wear the clothes</span> <span>you already have.</span></h1>
+      <h1><span>Wear the</span> <span>clothes you</span> <span>already have.</span></h1>
       <p class="lead">Flixit is an app that turns the clothes you already own into outfits, every day. When you do want something new, scan it first and see what it costs online.</p>
     </div>
     <div class="when">
@@ -282,7 +282,7 @@ footer ul{list-style:none;margin:0;padding:0;font-weight:600;line-height:1.9}
 </div></section>
 
 <footer><div class="in">
-  <div class="logo" role="img" aria-label="Flixit"><svg viewBox="31 17 71 86" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M58 44 V34 A10 10 0 1 0 38 34"/><path d="M58 44 C56 62 50 80 46 96"/><path d="M58 44 C70 42 84 40 96 36"/><path d="M52 70 C61 69 71 67 80 64"/></g></svg>lixit</div>
+  <div class="logo" role="img" aria-label="Flixit"><svg viewBox="31 17 233 86" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M58 44 V34 A10 10 0 1 0 38 34"/><path d="M58 44 C56 62 50 80 46 96"/><path d="M58 44 C70 42 84 40 96 36"/><path d="M52 70 C61 69 71 67 80 64"/><path d="M118 28 C115 50 108 72 106 87 C105 95 110 97 116 94"/><path d="M138 62 C136 72 132 80 131 88 C130 95 135 97 141 94"/><path d="M160 63 C170 64 172 95 185 95"/><path d="M188 62 C177 68 167 86 156 96"/><path d="M208 62 C206 72 202 80 201 88 C200 95 205 97 211 94"/><path d="M243 38 C240 56 234 74 232 87 C231 95 237 97 245 94"/><path d="M226 63 C237 62 247 60 257 56"/></g><g fill="currentColor"><circle cx="142" cy="43" r="6.4"/><circle cx="212" cy="43" r="6.4"/></g></svg></div>
   <ul><li><a href="mailto:flixitteam@gmail.com">flixitteam@gmail.com</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/delete-account/">Delete your account</a></li></ul>
 </div></footer>
 
