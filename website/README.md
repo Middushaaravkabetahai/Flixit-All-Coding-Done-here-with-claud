@@ -9,7 +9,7 @@ script are inline; fonts, clothes and screenshots sit in their own folders.
 Already set up — you don't need to redo any of this. Recorded here so the
 configuration isn't lost:
 
-- **Host:** Netlify, project `magenta-paletas-d3adc9`
+- **Host:** Netlify, project `flixitinfo` (serves flixit.info)
 - **Deploys from:** `main` branch, build command **empty**, publish directory
   **`website`**
 - **DNS (at GoDaddy):** `A @ 75.2.60.5` and
@@ -18,6 +18,10 @@ configuration isn't lost:
 
 **To change the site: edit `index.html`, commit, push to `main`.** Netlify
 redeploys on its own within a couple of minutes. No uploading, no dashboards.
+
+Each push to `main` that goes live costs 15 of the free plan's 300 monthly credits,
+for every Netlify project connected to this repo. When they run out, the live site
+stops updating until the next billing cycle. Group changes into one push.
 
 If the site ever shows GoDaddy's "Launching Soon" page again, GoDaddy's
 WebsiteBuilder has re-added its own `A` record — delete it and restore the two
