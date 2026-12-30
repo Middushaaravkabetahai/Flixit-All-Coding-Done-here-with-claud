@@ -1,65 +1,77 @@
-import { useRef } from 'react';
+import { useImperativeHandle, useRef, type Ref } from 'react';
 import {
   Animated,
-  Dimensions,
   Image,
   PanResponder,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
+  type ImageSourcePropType,
 } from 'react-native';
-import type { Deal } from '../data/mockDeals';
+import type { Style, Swipe } from '../lib/flixnder';
 
-const SCREEN_WIDTH = Dimensions.get('window').width;
-const SWIPE_THRESHOLD = SCREEN_WIDTH * 0.25;
+type Direction = Swipe['direction'];
+export type SwipeCardHandle = { swipe: (direction: Direction) => void };
 
 type Props = {
-  deal: Deal;
-  onSwipe: (direction: 'left' | 'right') => void;
+  item: Style & { background: string; image: ImageSourcePropType };
+  onSwipe: (direction: Direction) => void;
   isTop: boolean;
+  /** Lets the buttons under the deck throw the top card. */
+  ref?: Ref<SwipeCardHandle>;
 };
 
-export function SwipeCard({ deal, onSwipe, isTop }: Props) {
+export function SwipeCard({ item, onSwipe, isTop, ref }: Props) {
+  const { width } = useWindowDimensions();
+  const threshold = width * 0.25;
   const pan = useRef(new Animated.ValueXY()).current;
+  const gone = useRef(false);
+
+  const fly = (direction: Direction, y = 0) => {
+    // A second tap while the card is leaving would swipe the one under it.
+    if (gone.current) return;
+    gone.current = true;
+    Animated.timing(pan, {
+      toValue: { x: direction === 'like' ? width * 1.2 : -width * 1.2, y },
+      duration: 200,
+      useNativeDriver: false,
+    }).start(() => onSwipe(direction));
+  };
+  useImperativeHandle(ref, () => ({ swipe: fly }));
+
+  // The responder is made once, so it has to reach this render's values.
+  const release = useRef<(dx: number, dy: number) => void>(() => {});
+  release.current = (dx, dy) => {
+    if (Math.abs(dx) > threshold) {
+      fly(dx > 0 ? 'like' : 'pass', dy);
+    } else {
+      Animated.spring(pan, { toValue: { x: 0, y: 0 }, useNativeDriver: false }).start();
+    }
+  };
 
   const panResponder = useRef(
     PanResponder.create({
-      onMoveShouldSetPanResponder: (_, gesture) =>
-        Math.abs(gesture.dx) > 5,
+      onMoveShouldSetPanResponder: (_, gesture) => Math.abs(gesture.dx) > 5,
       onPanResponderMove: Animated.event([null, { dx: pan.x, dy: pan.y }], {
         useNativeDriver: false,
       }),
-      onPanResponderRelease: (_, gesture) => {
-        if (Math.abs(gesture.dx) > SWIPE_THRESHOLD) {
-          const direction = gesture.dx > 0 ? 'right' : 'left';
-          Animated.timing(pan, {
-            toValue: { x: direction === 'right' ? SCREEN_WIDTH : -SCREEN_WIDTH, y: gesture.dy },
-            duration: 200,
-            useNativeDriver: false,
-          }).start(() => onSwipe(direction));
-        } else {
-          Animated.spring(pan, {
-            toValue: { x: 0, y: 0 },
-            useNativeDriver: false,
-          }).start();
-        }
-      },
+      onPanResponderRelease: (_, { dx, dy }) => release.current(dx, dy),
+      onPanResponderTerminate: () => release.current(0, 0),
     })
   ).current;
 
   const rotate = pan.x.interpolate({
-    inputRange: [-SCREEN_WIDTH / 2, 0, SCREEN_WIDTH / 2],
+    inputRange: [-width / 2, 0, width / 2],
     outputRange: ['-10deg', '0deg', '10deg'],
   });
-
   const likeOpacity = pan.x.interpolate({
-    inputRange: [10, SWIPE_THRESHOLD],
+    inputRange: [10, threshold],
     outputRange: [0, 1],
     extrapolate: 'clamp',
   });
-
   const nopeOpacity = pan.x.interpolate({
-    inputRange: [-SWIPE_THRESHOLD, -10],
+    inputRange: [-threshold, -10],
     outputRange: [1, 0],
     extrapolate: 'clamp',
   });
@@ -68,13 +80,14 @@ export function SwipeCard({ deal, onSwipe, isTop }: Props) {
     <Animated.View
       style={[
         styles.card,
+        { backgroundColor: item.background },
         isTop && {
           transform: [{ translateX: pan.x }, { translateY: pan.y }, { rotate }],
         },
       ]}
       {...(isTop ? panResponder.panHandlers : {})}
     >
-      <Image source={{ uri: deal.imageUrl }} style={styles.image} />
+      <Image source={item.image} style={styles.image} resizeMode="contain" />
 
       {isTop && (
         <>
@@ -88,46 +101,32 @@ export function SwipeCard({ deal, onSwipe, isTop }: Props) {
       )}
 
       <View style={styles.info}>
-        <Text style={styles.title}>{deal.title}</Text>
-        <Text style={styles.category}>{deal.category}</Text>
-        <Text style={styles.price}>
-          From ${Math.min(...deal.retailers.map((r) => r.price)).toFixed(2)}
-        </Text>
+        <Text style={styles.title}>{item.title}</Text>
+        <Text style={styles.category}>{item.category}</Text>
       </View>
     </Animated.View>
   );
 }
 
-const CARD_WIDTH = SCREEN_WIDTH - 48;
-
 const styles = StyleSheet.create({
   card: {
-    position: 'absolute',
-    width: CARD_WIDTH,
-    aspectRatio: 3 / 4,
-    borderRadius: 20,
-    backgroundColor: '#fff',
+    ...StyleSheet.absoluteFill,
+    borderRadius: 24,
     overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 4,
   },
-  image: { width: '100%', height: '78%', backgroundColor: '#eee' },
-  info: { padding: 16, gap: 2 },
-  title: { fontSize: 18, fontWeight: '700' },
-  category: { color: '#666' },
-  price: { fontWeight: '600', marginTop: 4 },
+  image: { flex: 1, width: '88%', alignSelf: 'center' },
+  info: { padding: 20, gap: 2 },
+  title: { fontSize: 24, fontWeight: '800', color: '#18181b' },
+  category: { fontSize: 15, color: '#18181b' },
   badge: {
     position: 'absolute',
     top: 24,
-    borderWidth: 3,
-    borderRadius: 8,
-    paddingVertical: 4,
-    paddingHorizontal: 10,
+    borderRadius: 10,
+    paddingVertical: 6,
+    paddingHorizontal: 14,
+    backgroundColor: '#18181b',
   },
-  likeBadge: { left: 20, borderColor: '#2ecc71', transform: [{ rotate: '-15deg' }] },
-  nopeBadge: { right: 20, borderColor: '#e74c3c', transform: [{ rotate: '15deg' }] },
-  badgeText: { fontSize: 22, fontWeight: '800', color: '#111' },
+  likeBadge: { left: 20, transform: [{ rotate: '-12deg' }] },
+  nopeBadge: { right: 20, transform: [{ rotate: '12deg' }] },
+  badgeText: { fontSize: 22, fontWeight: '800', color: '#fff' },
 });

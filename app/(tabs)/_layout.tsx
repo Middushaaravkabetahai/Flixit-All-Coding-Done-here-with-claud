@@ -9,7 +9,7 @@ import {
   ProfileIcon,
   WardrobeIcon,
 } from '../../src/components/icons';
-import { SHOW_FLIXNDER, SHOW_SHOP_FEED } from '../../src/config/features';
+import { SHOW_SHOP_FEED } from '../../src/config/features';
 import { weeklyColor } from '../../src/lib/weeklyColor';
 
 // Ink for the active tab, muted warm grey for the rest — the brand neutrals,
@@ -59,7 +59,6 @@ export default function TabsLayout() {
         options={{
           title: 'Flixnder',
           tabBarIcon: ({ color }) => <FlixnderIcon color={color} />,
-          href: SHOW_FLIXNDER ? undefined : null,
         }}
       />
       <Tabs.Screen
