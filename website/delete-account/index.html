@@ -21,9 +21,8 @@
   a{color:var(--indigo)}
   .nav{background:var(--ink);color:var(--on-ink);position:sticky;top:0;z-index:20}
   .nav .wrap{height:58px;display:flex;align-items:center;justify-content:space-between}
-  .word{color:var(--on-ink);font-family:"Bodoni Moda",Georgia,serif;font-weight:600;font-size:19px;
-    text-transform:uppercase;letter-spacing:.01em;text-decoration:none;
-    display:flex;align-items:center;gap:9px}
+  .word{font:600 32px/.8 "Bodoni Moda",Georgia,serif;letter-spacing:0;text-decoration:none;color:inherit;
+    display:flex;align-items:flex-end;gap:1px}
   .back{font-size:11px;letter-spacing:.14em;
     text-transform:uppercase;color:rgba(243,237,227,.72);text-decoration:none}
   .back:hover{color:var(--on-ink)}
@@ -53,7 +52,7 @@
 
 <nav class="nav">
   <div class="wrap">
-    <a class="word" href="/"><svg viewBox="28 14 78 92" width="26" height="31" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M58 44 V34 A10 10 0 1 0 38 34"/><path d="M58 44 C56 62 50 80 46 96"/><path d="M58 44 C70 42 84 40 96 36"/><path d="M52 70 C61 69 71 67 80 64"/></g></svg> Flixit</a>
+    <a class="word" href="/" aria-label="Flixit"><svg viewBox="31 17 71 86" height="33" style="margin-bottom:-1px" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M58 44 V34 A10 10 0 1 0 38 34"/><path d="M58 44 C56 62 50 80 46 96"/><path d="M58 44 C70 42 84 40 96 36"/><path d="M52 70 C61 69 71 67 80 64"/></g></svg>lixit</a>
     <a class="back" href="/">&larr; Back to flixit.info</a>
   </div>
 </nav>
